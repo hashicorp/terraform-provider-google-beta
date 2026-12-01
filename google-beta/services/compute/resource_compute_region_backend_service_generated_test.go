@@ -619,7 +619,7 @@ func TestAccComputeRegionBackendService_regionBackendServiceInFlightExample(t *t
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeRegionBackendServiceDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -644,13 +644,11 @@ func TestAccComputeRegionBackendService_regionBackendServiceInFlightExample(t *t
 func testAccComputeRegionBackendService_regionBackendServiceInFlightExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_network" "custom" {
-  provider                = google-beta
   name                    = "%{network_name}"
   auto_create_subnetworks = false
 }
 
 resource "google_compute_subnetwork" "default" {
-  provider      = google-beta
   name          = "%{subnetwork_name}"
   ip_cidr_range = "10.0.0.0/24"
   region        = "us-central1"
@@ -658,7 +656,6 @@ resource "google_compute_subnetwork" "default" {
 }
 
 resource "google_compute_instance_template" "default" {
-  provider     = google-beta
   name         = "%{instance_template_name}"
   machine_type = "e2-micro"
 
@@ -685,7 +682,6 @@ resource "google_compute_instance_template" "default" {
 }
 
 resource "google_compute_region_instance_group_manager" "foobar" {
-  provider           = google-beta
   name               = "%{igm_name}"
   base_instance_name = "vm"
   region             = "us-central1"
@@ -698,7 +694,6 @@ resource "google_compute_region_instance_group_manager" "foobar" {
 }
 
 resource "google_compute_region_backend_service" "default" {
-  provider              = google-beta
   name                  = "%{region_backend_service_name}"
   region                = "us-central1"
   description           = "Hello World 1234"
@@ -718,7 +713,6 @@ resource "google_compute_region_backend_service" "default" {
 }
 
 resource "google_compute_region_health_check" "default" {
-  provider = google-beta
   name     = "%{health_check_name}"
   region   = "us-central1"
 
