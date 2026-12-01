@@ -134,6 +134,7 @@ var (
 		"addons_config.0.high_scale_checkpointing_config",
 		"addons_config.0.istio_config",
 		"addons_config.0.kalm_config",
+		"addons_config.0.wiz_sensor_config",
 	}
 
 	privateClusterConfigKeys = []string{
@@ -655,6 +656,40 @@ func ResourceContainerCluster() *schema.Resource {
 									"enabled": {
 										Type:     schema.TypeBool,
 										Required: true,
+									},
+								},
+							},
+						},
+						"wiz_sensor_config": {
+							Type:         schema.TypeList,
+							Optional:     true,
+							Computed:     true,
+							AtLeastOneOf: addonsConfigKeys,
+							MaxItems:     1,
+							Description:  `Configuration for the Wiz Sensor addon.`,
+							Elem: &schema.Resource{
+								Schema: map[string]*schema.Schema{
+									"enabled": {
+										Type:        schema.TypeBool,
+										Required:    true,
+										Description: `Whether the Wiz Sensor addon is enabled for this cluster. It is disabled by default; set enabled = true to enable.`,
+									},
+									"registry_secret_uri": {
+										Type:         schema.TypeString,
+										Optional:     true,
+										RequiredWith: []string{"addons_config.0.wiz_sensor_config.0.api_key_secret_uri"},
+										Description:  `The GCP Secret Manager URI for the Wiz registry secret. Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or "projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}".`,
+									},
+									"api_key_secret_uri": {
+										Type:         schema.TypeString,
+										Optional:     true,
+										RequiredWith: []string{"addons_config.0.wiz_sensor_config.0.registry_secret_uri"},
+										Description:  `The GCP Secret Manager URI for the Wiz API key secret. Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or "projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}".`,
+									},
+									"proxy_secret_uri": {
+										Type:        schema.TypeString,
+										Optional:    true,
+										Description: `The GCP Secret Manager URI for the Wiz proxy configuration. Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or "projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}".`,
 									},
 								},
 							},
@@ -4279,6 +4314,39 @@ func resourceContainerClusterUpdate(d *schema.ResourceData, meta interface{}) er
 		}
 	}
 
+	workloadIdentityUpdated := false
+	secretSyncUpdated := false
+	if wizSensorNeedsSecretSync(d) {
+		if isEnablingWorkloadIdentity(d) {
+			req := &container.UpdateClusterRequest{
+				Update: &container.ClusterUpdate{
+					DesiredWorkloadIdentityConfig: expandWorkloadIdentityConfig(d.Get("workload_identity_config")),
+				},
+			}
+			updateF := updateFunc(req, "updating GKE cluster workload identity config")
+			// Call update serially.
+			if err := updateF(); err != nil {
+				return err
+			}
+			log.Printf("[INFO] GKE cluster %s workload identity config has been updated", d.Id())
+			workloadIdentityUpdated = true
+		}
+
+		if isTransitioningSecretSyncToEnabled(d) {
+			req := &container.UpdateClusterRequest{
+				Update: &container.ClusterUpdate{
+					DesiredSecretSyncConfig: expandSecretSyncConfig(d.Get("secret_sync_config")),
+				},
+			}
+			updateF := updateFunc(req, "updating GKE secret sync add-on")
+			// Call update serially.
+			if err := updateF(); err != nil {
+				return err
+			}
+			secretSyncUpdated = true
+		}
+	}
+
 	if d.HasChange("addons_config") {
 		if ac, ok := d.GetOk("addons_config"); ok {
 			req := &container.UpdateClusterRequest{
@@ -5105,7 +5173,22 @@ func resourceContainerClusterUpdate(d *schema.ResourceData, meta interface{}) er
 		log.Printf("[INFO] GKE cluster %s secret manager csi add-on has been updated", d.Id())
 	}
 
-	if d.HasChange("secret_sync_config") {
+	if !workloadIdentityUpdated && isEnablingWorkloadIdentity(d) {
+		req := &container.UpdateClusterRequest{
+			Update: &container.ClusterUpdate{
+				DesiredWorkloadIdentityConfig: expandWorkloadIdentityConfig(d.Get("workload_identity_config")),
+			},
+		}
+		updateF := updateFunc(req, "updating GKE cluster workload identity config")
+		// Call update serially.
+		if err := updateF(); err != nil {
+			return err
+		}
+		log.Printf("[INFO] GKE cluster %s workload identity config has been updated", d.Id())
+		workloadIdentityUpdated = true
+	}
+
+	if d.HasChange("secret_sync_config") && !secretSyncUpdated {
 		req := &container.UpdateClusterRequest{}
 		if c, ok := d.GetOk("secret_sync_config"); !ok {
 			req.Update = &container.ClusterUpdate{
@@ -5125,7 +5208,7 @@ func resourceContainerClusterUpdate(d *schema.ResourceData, meta interface{}) er
 		}
 	}
 
-	if d.HasChange("workload_identity_config") {
+	if d.HasChange("workload_identity_config") && !workloadIdentityUpdated {
 		// Because GKE uses a non-RESTful update function, when removing the
 		// feature you need to specify a fairly full request body or it fails:
 		// "update": {"desiredWorkloadIdentityConfig": {"identityNamespace": ""}}
@@ -6069,7 +6152,68 @@ func expandClusterAddonsConfig(configured interface{}) *container.AddonsConfig {
 		}
 	}
 
+	if v, ok := config["wiz_sensor_config"]; ok && len(v.([]interface{})) > 0 && v.([]interface{})[0] != nil {
+		addon := v.([]interface{})[0].(map[string]interface{})
+		ac.WizSensorConfig = &container.WizSensorConfig{
+			Enabled:           addon["enabled"].(bool),
+			RegistrySecretUri: addon["registry_secret_uri"].(string),
+			ApiKeySecretUri:   addon["api_key_secret_uri"].(string),
+			ProxySecretUri:    addon["proxy_secret_uri"].(string),
+			ForceSendFields:   []string{"Enabled"},
+		}
+	}
+
 	return ac
+}
+
+// wizSensorNeedsSecretSync reports whether addons_config is changing to an enabled
+// wiz_sensor_config with at least one Secret Manager URI configured.
+func wizSensorNeedsSecretSync(d *schema.ResourceData) bool {
+	if !d.HasChange("addons_config") {
+		return false
+	}
+	ac, ok := d.GetOk("addons_config")
+	if !ok {
+		return false
+	}
+	expanded := expandClusterAddonsConfig(ac)
+	if expanded == nil || expanded.WizSensorConfig == nil || !expanded.WizSensorConfig.Enabled {
+		return false
+	}
+	wiz := expanded.WizSensorConfig
+	return wiz.RegistrySecretUri != "" || wiz.ApiKeySecretUri != "" || wiz.ProxySecretUri != ""
+}
+
+// isEnablingWorkloadIdentity reports whether workload_identity_config is changing to a
+// non-empty workload_pool.
+func isEnablingWorkloadIdentity(d *schema.ResourceData) bool {
+	if !d.HasChange("workload_identity_config") {
+		return false
+	}
+	v, ok := d.GetOk("workload_identity_config")
+	if !ok {
+		return false
+	}
+	wic := expandWorkloadIdentityConfig(v)
+	return wic != nil && wic.WorkloadPool != ""
+}
+
+// isTransitioningSecretSyncToEnabled reports whether secret_sync_config is transitioning
+// from disabled/unset to enabled = true. Rotation-only updates when enabled was already
+// true return false so they remain ordered after min_master_version.
+func isTransitioningSecretSyncToEnabled(d *schema.ResourceData) bool {
+	if !d.HasChange("secret_sync_config") {
+		return false
+	}
+	oldRaw, newRaw := d.GetChange("secret_sync_config")
+	var oldCfg, newCfg *container.SecretSyncConfig
+	if oldRaw != nil {
+		oldCfg = expandSecretSyncConfig(oldRaw)
+	}
+	if newRaw != nil {
+		newCfg = expandSecretSyncConfig(newRaw)
+	}
+	return (oldCfg == nil || !oldCfg.Enabled) && newCfg != nil && newCfg.Enabled
 }
 
 func expandPodCidrOverprovisionConfig(configured interface{}) *container.PodCIDROverprovisionConfig {
@@ -7941,6 +8085,17 @@ func flattenClusterAddonsConfig(c *container.AddonsConfig) []map[string]interfac
 		result["kalm_config"] = []map[string]interface{}{
 			{
 				"enabled": c.KalmConfig.Enabled,
+			},
+		}
+	}
+
+	if c.WizSensorConfig != nil {
+		result["wiz_sensor_config"] = []map[string]interface{}{
+			{
+				"enabled":             c.WizSensorConfig.Enabled,
+				"registry_secret_uri": c.WizSensorConfig.RegistrySecretUri,
+				"api_key_secret_uri":  c.WizSensorConfig.ApiKeySecretUri,
+				"proxy_secret_uri":    c.WizSensorConfig.ProxySecretUri,
 			},
 		}
 	}
