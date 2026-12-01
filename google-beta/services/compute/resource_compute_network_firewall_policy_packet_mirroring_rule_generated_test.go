@@ -78,7 +78,7 @@ func TestAccComputeNetworkFirewallPolicyPacketMirroringRule_computeNetworkFirewa
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeNetworkFirewallPolicyPacketMirroringRuleDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -103,24 +103,20 @@ func TestAccComputeNetworkFirewallPolicyPacketMirroringRule_computeNetworkFirewa
 func testAccComputeNetworkFirewallPolicyPacketMirroringRule_computeNetworkFirewallPolicyPacketMirroringRuleExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 data "google_project" "project" {
-  provider = google-beta
 }
 
 resource "google_compute_network" "default" {
-  provider                = google-beta
   name                    = "%{network_name}"
   auto_create_subnetworks = false
 }
 
 resource "google_compute_network_firewall_policy" "basic_network_firewall_policy" {
-  provider    = google-beta
   name        = "%{fw_policy}"
   description = "Sample global network firewall policy"
   project     = "%{project_name}"
 }
 
 resource "google_compute_network_firewall_policy_packet_mirroring_rule" "primary" {
-  provider                = google-beta
   action                  = "mirror"
   description             = "This is a simple packet mirroring rule description"
   direction               = "INGRESS"
@@ -143,21 +139,18 @@ resource "google_compute_network_firewall_policy_packet_mirroring_rule" "primary
 }
 
 resource "google_network_security_mirroring_deployment_group" "default" {
-  provider                      = google-beta
   mirroring_deployment_group_id = "%{deployment_group_id}"
   location                      = "global"
   network                       = google_compute_network.default.id
 }
 
 resource "google_network_security_mirroring_endpoint_group" "default" {
-  provider                      = google-beta
   mirroring_endpoint_group_id   = "%{endpoint_group_id}"
   location                      = "global"
   mirroring_deployment_group    = google_network_security_mirroring_deployment_group.default.id
 }
 
 resource "google_network_security_security_profile" "default" {
-  provider    = google-beta
   name        = "%{security_profile_name}"
   parent      = "organizations/%{org_id}"
   description = "my description"
@@ -169,7 +162,6 @@ resource "google_network_security_security_profile" "default" {
 }
 
 resource "google_network_security_security_profile_group" "security_profile_group_1" {
-  provider                 = google-beta
   name                     = "%{security_profile_group_name}"
   parent                   = "organizations/%{org_id}"
   description              = "my description"
@@ -177,7 +169,6 @@ resource "google_network_security_security_profile_group" "security_profile_grou
 }
 
 resource "google_tags_tag_key" "secure_tag_key_1" {
-  provider    = google-beta
   description = "Test tag key description"
   parent      = "organizations/%{org_id}"
   purpose     = "GCE_FIREWALL"
@@ -188,7 +179,6 @@ resource "google_tags_tag_key" "secure_tag_key_1" {
 }
 
 resource "google_tags_tag_value" "secure_tag_value_1" {
-  provider    = google-beta
   description = "Test tag value description."
   parent      = google_tags_tag_key.secure_tag_key_1.id
   short_name  = "%{tag_value}"
