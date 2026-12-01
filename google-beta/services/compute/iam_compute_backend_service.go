@@ -193,12 +193,13 @@ func (u *ComputeBackendServiceIamUpdater) GetResourceIamPolicy() (*cloudresource
 	}
 
 	policy, err := transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:    u.Config,
-		Method:    "GET",
-		Project:   project,
-		RawURL:    url,
-		UserAgent: userAgent,
-		Body:      obj,
+		Config:     u.Config,
+		Method:     "GET",
+		Project:    project,
+		RawURL:     url,
+		UserAgent:  userAgent,
+		Body:       obj,
+		ApiVersion: ComputeBackendServiceApiVersion,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("Error retrieving IAM policy for %s: %w", u.DescribeResource(), err)
@@ -237,13 +238,14 @@ func (u *ComputeBackendServiceIamUpdater) SetResourceIamPolicy(policy *cloudreso
 	}
 
 	_, err = transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:    u.Config,
-		Method:    "POST",
-		Project:   project,
-		RawURL:    url,
-		UserAgent: userAgent,
-		Body:      obj,
-		Timeout:   u.d.Timeout(schema.TimeoutCreate),
+		Config:     u.Config,
+		Method:     "POST",
+		Project:    project,
+		RawURL:     url,
+		UserAgent:  userAgent,
+		Body:       obj,
+		Timeout:    u.d.Timeout(schema.TimeoutCreate),
+		ApiVersion: ComputeBackendServiceApiVersion,
 	})
 	if err != nil {
 		return fmt.Errorf("Error setting IAM policy for %s: %w", u.DescribeResource(), err)

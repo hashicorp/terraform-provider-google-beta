@@ -217,6 +217,8 @@ func resourceGoogleComputeBackendServiceBackendHash(v interface{}) int {
 	return tpgresource.Hashcode(buf.String())
 }
 
+const ComputeBackendServiceApiVersion = "2026-11-01"
+
 var (
 	_ = bytes.Clone
 	_ = context.WithCancel
@@ -2154,7 +2156,7 @@ func resourceComputeBackendServiceCreate(d *schema.ResourceData, meta interface{
 		Body:       obj,
 		Timeout:    d.Timeout(schema.TimeoutCreate),
 		Headers:    headers,
-		ApiVersion: "2026-11-01",
+		ApiVersion: ComputeBackendServiceApiVersion,
 	})
 	if err != nil {
 		return fmt.Errorf("Error creating BackendService: %s", err)
@@ -2203,7 +2205,7 @@ func resourceComputeBackendServiceCreate(d *schema.ResourceData, meta interface{
 			UserAgent:  userAgent,
 			Body:       sBody,
 			Headers:    headers,
-			ApiVersion: "2026-11-01",
+			ApiVersion: ComputeBackendServiceApiVersion,
 		})
 
 		if err != nil {
@@ -2241,7 +2243,7 @@ func resourceComputeBackendServiceCreate(d *schema.ResourceData, meta interface{
 			UserAgent:  userAgent,
 			Body:       eBody,
 			Headers:    headers,
-			ApiVersion: "2026-11-01",
+			ApiVersion: ComputeBackendServiceApiVersion,
 		})
 		if err != nil {
 			return fmt.Errorf("Error setting Backend Service edge security policy: %w", err)
@@ -2307,7 +2309,7 @@ func resourceComputeBackendServiceRead(d *schema.ResourceData, meta interface{})
 		RawURL:     url,
 		UserAgent:  userAgent,
 		Headers:    headers,
-		ApiVersion: "2026-11-01",
+		ApiVersion: ComputeBackendServiceApiVersion,
 	})
 	if err != nil {
 		return transport_tpg.HandleNotFoundError(err, d, fmt.Sprintf("ComputeBackendService %q", d.Id()))
@@ -2670,7 +2672,7 @@ func resourceComputeBackendServiceUpdate(d *schema.ResourceData, meta interface{
 		Body:       obj,
 		Timeout:    d.Timeout(schema.TimeoutUpdate),
 		Headers:    headers,
-		ApiVersion: "2026-11-01",
+		ApiVersion: ComputeBackendServiceApiVersion,
 	})
 
 	if err != nil {
@@ -2713,7 +2715,7 @@ func resourceComputeBackendServiceUpdate(d *schema.ResourceData, meta interface{
 			UserAgent:  userAgent,
 			Body:       sBody,
 			Headers:    headers,
-			ApiVersion: "2026-11-01",
+			ApiVersion: ComputeBackendServiceApiVersion,
 		})
 
 		if err != nil {
@@ -2751,7 +2753,7 @@ func resourceComputeBackendServiceUpdate(d *schema.ResourceData, meta interface{
 			UserAgent:  userAgent,
 			Body:       eBody,
 			Headers:    headers,
-			ApiVersion: "2026-11-01",
+			ApiVersion: ComputeBackendServiceApiVersion,
 		})
 		if err != nil {
 			return fmt.Errorf("Error setting Backend Service edge security policy: %w", err)
@@ -2810,7 +2812,7 @@ func resourceComputeBackendServiceDelete(d *schema.ResourceData, meta interface{
 		Body:       obj,
 		Timeout:    d.Timeout(schema.TimeoutDelete),
 		Headers:    headers,
-		ApiVersion: "2026-11-01",
+		ApiVersion: ComputeBackendServiceApiVersion,
 	})
 	if err != nil {
 		return transport_tpg.HandleNotFoundError(err, d, "BackendService")

@@ -70,7 +70,7 @@ func TestAccComputeUrlMap_urlMapBucketAndServiceExample(t *testing.T) {
 		"random_suffix":              randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -188,7 +188,7 @@ func TestAccComputeUrlMap_urlMapTrafficDirectorRouteExample(t *testing.T) {
 		"random_suffix":             randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -314,7 +314,7 @@ func TestAccComputeUrlMap_urlMapTrafficDirectorRoutePartialExample(t *testing.T)
 		"random_suffix":             randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -411,7 +411,7 @@ func TestAccComputeUrlMap_urlMapTrafficDirectorPathExample(t *testing.T) {
 		"random_suffix":             randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -557,7 +557,7 @@ func TestAccComputeUrlMap_urlMapTrafficDirectorPathPartialExample(t *testing.T) 
 		"random_suffix":             randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -678,7 +678,7 @@ func TestAccComputeUrlMap_urlMapHeaderBasedRoutingExample(t *testing.T) {
 		"random_suffix":                  randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -800,7 +800,7 @@ func TestAccComputeUrlMap_urlMapParameterBasedRoutingExample(t *testing.T) {
 		"random_suffix":                  randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -921,7 +921,7 @@ func TestAccComputeUrlMap_urlMapDefaultMirrorPercentExample(t *testing.T) {
 		"random_suffix":               randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1015,7 +1015,7 @@ func TestAccComputeUrlMap_urlMapPathMatcherDefaultMirrorPercentExample(t *testin
 		"random_suffix":               randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1108,7 +1108,7 @@ func TestAccComputeUrlMap_urlMapCachePolicyBasicExample(t *testing.T) {
 		"random_suffix":        randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1193,7 +1193,7 @@ func TestAccComputeUrlMap_urlMapCachePolicyMultiLevelExample(t *testing.T) {
 		"random_suffix":        randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1381,7 +1381,7 @@ func TestAccComputeUrlMap_urlMapDynamicCompressionPolicyBasicExample(t *testing.
 		"random_suffix":        randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1454,7 +1454,7 @@ func TestAccComputeUrlMap_urlMapDynamicCompressionPolicyMultiLevelExample(t *tes
 		"random_suffix":        randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1587,7 +1587,7 @@ func TestAccComputeUrlMap_urlMapPathRuleMirrorPercentExample(t *testing.T) {
 		"random_suffix":               randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1681,7 +1681,7 @@ func TestAccComputeUrlMap_urlMapRouteRuleMirrorPercentExample(t *testing.T) {
 		"random_suffix":               randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1778,7 +1778,7 @@ func TestAccComputeUrlMap_urlMapTestHeadersExample(t *testing.T) {
 		"random_suffix":        randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1879,7 +1879,7 @@ func TestAccComputeUrlMap_urlMapTestExpectedOutputUrlExample(t *testing.T) {
 		"random_suffix":        randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -1975,7 +1975,7 @@ func TestAccComputeUrlMap_urlMapTestRedirectResponseCodeExample(t *testing.T) {
 		"random_suffix":        randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -2094,7 +2094,7 @@ func TestAccComputeUrlMap_urlMapPathTemplateMatchExample(t *testing.T) {
 		"random_suffix":             randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -2214,7 +2214,7 @@ func TestAccComputeUrlMap_urlMapCustomErrorResponsePolicyExample(t *testing.T) {
 		"random_suffix":             randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -2339,7 +2339,7 @@ func TestAccComputeUrlMap_urlMapHttpFilterConfigsExample(t *testing.T) {
 		"random_suffix":                  randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -2462,7 +2462,7 @@ func TestAccComputeUrlMap_urlMapHttpFilterMetadataExample(t *testing.T) {
 		"random_suffix":                  randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -2631,7 +2631,7 @@ func TestAccComputeUrlMap_urlMapImageOptimizationPolicyExample(t *testing.T) {
 		"random_suffix":            randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/urlMaps", compute.ComputeUrlMapApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -2790,7 +2790,7 @@ func testAccCheckComputeUrlMapDestroyProducer(t *testing.T) func(s *terraform.St
 				Project:    billingProject,
 				RawURL:     url,
 				UserAgent:  config.UserAgent,
-				ApiVersion: "2026-11-01",
+				ApiVersion: compute.ComputeUrlMapApiVersion,
 			})
 			if err == nil {
 				return fmt.Errorf("ComputeUrlMap still exists at %s", url)
