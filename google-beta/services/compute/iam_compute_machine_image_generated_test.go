@@ -60,7 +60,7 @@ func TestAccComputeMachineImageIamBindingGenerated(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccComputeMachineImageIamBinding_basicGenerated(context),
@@ -107,7 +107,7 @@ func TestAccComputeMachineImageIamMemberGenerated(t *testing.T) {
 			tfversion.RequireAbove(tfversion.Version1_12_0), // resource identity min version
 		},
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				// Test Iam Member creation (no update for member, no need to test)
@@ -146,7 +146,7 @@ func TestAccComputeMachineImageIamPolicyGenerated(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccComputeMachineImageIamPolicy_basicGenerated(context),
@@ -190,7 +190,7 @@ func TestAccComputeMachineImageIamBindingGenerated_withCondition(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccComputeMachineImageIamBinding_withConditionGenerated(context),
@@ -226,7 +226,7 @@ func TestAccComputeMachineImageIamBindingGenerated_withAndWithoutCondition(t *te
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccComputeMachineImageIamBinding_withAndWithoutConditionGenerated(context),
@@ -272,7 +272,7 @@ func TestAccComputeMachineImageIamMemberGenerated_withCondition(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccComputeMachineImageIamMember_withConditionGenerated(context),
@@ -308,7 +308,7 @@ func TestAccComputeMachineImageIamMemberGenerated_withAndWithoutCondition(t *tes
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccComputeMachineImageIamMember_withAndWithoutConditionGenerated(context),
@@ -358,7 +358,7 @@ func TestAccComputeMachineImageIamPolicyGenerated_withCondition(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccComputeMachineImageIamPolicy_withConditionGenerated(context),
@@ -382,7 +382,6 @@ func TestAccComputeMachineImageIamPolicyGenerated_withCondition(t *testing.T) {
 func testAccComputeMachineImageIamMember_basicGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -398,13 +397,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_machine_image_iam_member" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -416,7 +413,6 @@ resource "google_compute_machine_image_iam_member" "foo" {
 func testAccComputeMachineImageIamPolicy_basicGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -432,13 +428,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 data "google_iam_policy" "foo" {
-  provider = google-beta
   binding {
     role = "%{role}"
     members = ["user:admin@hashicorptest.com"]
@@ -446,14 +440,12 @@ data "google_iam_policy" "foo" {
 }
 
 resource "google_compute_machine_image_iam_policy" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   policy_data = data.google_iam_policy.foo.policy_data
 }
 
 data "google_compute_machine_image_iam_policy" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   depends_on = [
@@ -466,7 +458,6 @@ data "google_compute_machine_image_iam_policy" "foo" {
 func testAccComputeMachineImageIamPolicy_emptyBinding(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -482,17 +473,14 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 data "google_iam_policy" "foo" {
-  provider = google-beta
 }
 
 resource "google_compute_machine_image_iam_policy" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   policy_data = data.google_iam_policy.foo.policy_data
@@ -503,7 +491,6 @@ resource "google_compute_machine_image_iam_policy" "foo" {
 func testAccComputeMachineImageIamBinding_basicGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -519,13 +506,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_machine_image_iam_binding" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -537,7 +522,6 @@ resource "google_compute_machine_image_iam_binding" "foo" {
 func testAccComputeMachineImageIamBinding_updateGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -553,13 +537,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_machine_image_iam_binding" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -571,7 +553,6 @@ resource "google_compute_machine_image_iam_binding" "foo" {
 func testAccComputeMachineImageIamBinding_withConditionGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -587,13 +568,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_machine_image_iam_binding" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -610,7 +589,6 @@ resource "google_compute_machine_image_iam_binding" "foo" {
 func testAccComputeMachineImageIamBinding_withAndWithoutConditionGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -626,13 +604,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_machine_image_iam_binding" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -640,7 +616,6 @@ resource "google_compute_machine_image_iam_binding" "foo" {
 }
 
 resource "google_compute_machine_image_iam_binding" "foo2" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -653,7 +628,6 @@ resource "google_compute_machine_image_iam_binding" "foo2" {
 }
 
 resource "google_compute_machine_image_iam_binding" "foo3" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -671,7 +645,6 @@ resource "google_compute_machine_image_iam_binding" "foo3" {
 func testAccComputeMachineImageIamMember_withConditionGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -687,13 +660,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_machine_image_iam_member" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -710,7 +681,6 @@ resource "google_compute_machine_image_iam_member" "foo" {
 func testAccComputeMachineImageIamMember_withAndWithoutConditionGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -726,13 +696,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_machine_image_iam_member" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -740,7 +708,6 @@ resource "google_compute_machine_image_iam_member" "foo" {
 }
 
 resource "google_compute_machine_image_iam_member" "foo2" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -753,7 +720,6 @@ resource "google_compute_machine_image_iam_member" "foo2" {
 }
 
 resource "google_compute_machine_image_iam_member" "foo3" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   role = "%{role}"
@@ -771,7 +737,6 @@ resource "google_compute_machine_image_iam_member" "foo3" {
 func testAccComputeMachineImageIamPolicy_withConditionGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -787,13 +752,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
 
 data "google_iam_policy" "foo" {
-  provider = google-beta
   binding {
     role = "%{role}"
     members = ["user:admin@hashicorptest.com"]
@@ -816,7 +779,6 @@ data "google_iam_policy" "foo" {
 }
 
 resource "google_compute_machine_image_iam_policy" "foo" {
-  provider = google-beta
   project = google_compute_machine_image.image.project
   machine_image = google_compute_machine_image.image.name
   policy_data = data.google_iam_policy.foo.policy_data

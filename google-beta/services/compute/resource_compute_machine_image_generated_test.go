@@ -70,7 +70,7 @@ func TestAccComputeMachineImage_machineImageBasicExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -95,7 +95,6 @@ func TestAccComputeMachineImage_machineImageBasicExample(t *testing.T) {
 func testAccComputeMachineImage_machineImageBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -111,7 +110,6 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
 }
@@ -139,7 +137,7 @@ func TestAccComputeMachineImage_computeMachineImageKmsExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -164,7 +162,6 @@ func TestAccComputeMachineImage_computeMachineImageKmsExample(t *testing.T) {
 func testAccComputeMachineImage_computeMachineImageKmsExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -180,7 +177,6 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
   machine_image_encryption_key {
@@ -189,13 +185,11 @@ resource "google_compute_machine_image" "image" {
 }
 
 resource "google_kms_crypto_key" "crypto_key" {
-  provider = google-beta
   name     = "%{key_name}"
   key_ring = google_kms_key_ring.key_ring.id
 }
 
 resource "google_kms_key_ring" "key_ring" {
-  provider = google-beta
   name     = "%{keyring_name}"
   location = "us"
 }
@@ -217,7 +211,7 @@ func TestAccComputeMachineImage_machineImageResourceManagerTagsExample(t *testin
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -242,23 +236,19 @@ func TestAccComputeMachineImage_machineImageResourceManagerTagsExample(t *testin
 func testAccComputeMachineImage_machineImageResourceManagerTagsExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 data "google_project" "project" {
-  provider = google-beta
 }
 
 resource "google_tags_tag_key" "tag_key1" {
-  provider   = google-beta
   parent     = "projects/${data.google_project.project.number}"
   short_name = "%{tag_key}"
 }
 
 resource "google_tags_tag_value" "tag_value1" {
-  provider   = google-beta
   parent     = google_tags_tag_key.tag_key1.id
   short_name = "%{tag_value}"
 }
 
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   name         = "%{vm_name}"
   machine_type = "e2-medium"
 
@@ -274,7 +264,6 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "image" {
-  provider        = google-beta
   name            = "%{image_name}"
   source_instance = google_compute_instance.vm.self_link
   params {
