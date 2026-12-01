@@ -27,6 +27,7 @@ import (
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 
 	"github.com/hashicorp/terraform-provider-google-beta/google-beta/acctest"
@@ -68,7 +69,7 @@ func TestAccComputeRegionBackendBucket_regionBackendBucketBasicExample(t *testin
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeRegionBackendBucketDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -93,8 +94,6 @@ func TestAccComputeRegionBackendBucket_regionBackendBucketBasicExample(t *testin
 func testAccComputeRegionBackendBucket_regionBackendBucketBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_region_backend_bucket" "image_backend" {
-  provider = google-beta
-
   name                  = "%{backend_bucket_name}"
   region                = "us-central1"
   bucket_name           = google_storage_bucket.image_backend.name
@@ -103,8 +102,6 @@ resource "google_compute_region_backend_bucket" "image_backend" {
 }
 
 resource "google_storage_bucket" "image_backend" {
-  provider = google-beta
-
   name                        = "%{bucket_name}"
   location                    = "US-CENTRAL1"
   force_destroy               = true
@@ -126,7 +123,7 @@ func TestAccComputeRegionBackendBucket_regionBackendBucketInternalLbExample(t *t
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeRegionBackendBucketDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -151,8 +148,6 @@ func TestAccComputeRegionBackendBucket_regionBackendBucketInternalLbExample(t *t
 func testAccComputeRegionBackendBucket_regionBackendBucketInternalLbExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_region_backend_bucket" "internal_backend" {
-  provider = google-beta
-
   name                  = "%{backend_bucket_name}"
   region                = "us-central1"
   bucket_name           = google_storage_bucket.internal_backend.name
@@ -161,8 +156,6 @@ resource "google_compute_region_backend_bucket" "internal_backend" {
 }
 
 resource "google_storage_bucket" "internal_backend" {
-  provider = google-beta
-
   name                        = "%{bucket_name}"
   location                    = "US-CENTRAL1"
   force_destroy               = true
@@ -175,8 +168,6 @@ resource "google_storage_bucket" "internal_backend" {
 }
 
 resource "google_storage_bucket_object" "index" {
-  provider = google-beta
-
   name    = "index.html"
   bucket  = google_storage_bucket.internal_backend.name
   content = "<html><body><h1>Regional Internal LB Backend Bucket</h1></body></html>"
@@ -197,7 +188,7 @@ func TestAccComputeRegionBackendBucket_regionBackendBucketExternalLbExample(t *t
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeRegionBackendBucketDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -222,8 +213,6 @@ func TestAccComputeRegionBackendBucket_regionBackendBucketExternalLbExample(t *t
 func testAccComputeRegionBackendBucket_regionBackendBucketExternalLbExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_region_backend_bucket" "external_backend" {
-  provider = google-beta
-
   name                  = "%{backend_bucket_name}"
   region                = "us-east1"
   bucket_name           = google_storage_bucket.external_backend.name
@@ -232,8 +221,6 @@ resource "google_compute_region_backend_bucket" "external_backend" {
 }
 
 resource "google_storage_bucket" "external_backend" {
-  provider = google-beta
-
   name                        = "%{bucket_name}"
   location                    = "US-EAST1"
   force_destroy               = true
@@ -246,19 +233,97 @@ resource "google_storage_bucket" "external_backend" {
 }
 
 resource "google_storage_bucket_object" "index" {
-  provider = google-beta
-
   name    = "index.html"
   bucket  = google_storage_bucket.external_backend.name
   content = "<html><body><h1>Regional External LB Backend Bucket</h1></body></html>"
 }
 
 resource "google_storage_bucket_object" "static_asset" {
-  provider = google-beta
-
   name    = "assets/style.css"
   bucket  = google_storage_bucket.external_backend.name
   content = "body { font-family: Arial, sans-serif; }"
+}
+`, context)
+}
+
+func TestAccComputeRegionBackendBucket_regionBackendBucketUpdateExample(t *testing.T) {
+	t.Parallel()
+
+	randomSuffix := acctest.RandString(t, 10)
+
+	context := map[string]interface{}{
+		"backend_bucket_name": "tf-test-region-image-backend-bucket" + randomSuffix,
+		"bucket_name":         "tf-test-region-image-store-bucket" + randomSuffix,
+		"description":         "Initial regional backend bucket description",
+		"random_suffix":       randomSuffix,
+	}
+
+	context_1 := map[string]interface{}{
+		"backend_bucket_name": "tf-test-region-image-backend-bucket" + randomSuffix,
+		"bucket_name":         "tf-test-region-image-store-bucket" + randomSuffix,
+		"description":         "Updated regional backend bucket description",
+		"random_suffix":       randomSuffix,
+	}
+
+	acctest.VcrTest(t, resource.TestCase{
+		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
+		CheckDestroy:             testAccCheckComputeRegionBackendBucketDestroyProducer(t),
+		Steps: []resource.TestStep{
+			{
+				Config: testAccComputeRegionBackendBucket_regionBackendBucketUpdateExample(context),
+			},
+			{
+				ResourceName:            "google_compute_region_backend_bucket.image_backend",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"region"},
+			},
+			{
+				ResourceName:       "google_compute_region_backend_bucket.image_backend",
+				ImportState:        true,
+				ExpectNonEmptyPlan: true,
+				ImportStateKind:    resource.ImportBlockWithResourceIdentity,
+			},
+			{
+				Config: testAccComputeRegionBackendBucket_regionBackendBucketUpdateExample(context_1),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("google_compute_region_backend_bucket.image_backend", plancheck.ResourceActionUpdate),
+					},
+				},
+			},
+			{
+				ResourceName:            "google_compute_region_backend_bucket.image_backend",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"region"},
+			},
+			{
+				ResourceName:       "google_compute_region_backend_bucket.image_backend",
+				ImportState:        true,
+				ExpectNonEmptyPlan: true,
+				ImportStateKind:    resource.ImportBlockWithResourceIdentity,
+			},
+		},
+	})
+}
+
+func testAccComputeRegionBackendBucket_regionBackendBucketUpdateExample(context map[string]interface{}) string {
+	return acctest.Nprintf(`
+resource "google_compute_region_backend_bucket" "image_backend" {
+  name                  = "%{backend_bucket_name}"
+  region                = "us-central1"
+  bucket_name           = google_storage_bucket.image_backend.name
+  description           = "%{description}"
+  load_balancing_scheme = "INTERNAL_MANAGED"
+}
+
+resource "google_storage_bucket" "image_backend" {
+  name                        = "%{bucket_name}"
+  location                    = "US-CENTRAL1"
+  force_destroy               = true
+  uniform_bucket_level_access = true
 }
 `, context)
 }
