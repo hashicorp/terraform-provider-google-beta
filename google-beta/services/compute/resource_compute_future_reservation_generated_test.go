@@ -71,7 +71,7 @@ func TestAccComputeFutureReservation_futureReservationBasicExample(t *testing.T)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeFutureReservationDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -96,7 +96,6 @@ func TestAccComputeFutureReservation_futureReservationBasicExample(t *testing.T)
 func testAccComputeFutureReservation_futureReservationBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_future_reservation" "gce_future_reservation" {
-  provider = google-beta
   name     = "%{future_reservation_name}"
   project  = "%{project}"
   zone     = "us-central1-a"
@@ -134,7 +133,7 @@ func TestAccComputeFutureReservation_futureReservationAggregateReservationExampl
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeFutureReservationDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -159,7 +158,6 @@ func TestAccComputeFutureReservation_futureReservationAggregateReservationExampl
 func testAccComputeFutureReservation_futureReservationAggregateReservationExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_future_reservation" "gce_future_reservation" {
-  provider = google-beta
   name     = "%{future_reservation_name}"
   project  = "%{project}"
   zone     = "us-central1-a"
@@ -207,7 +205,7 @@ func TestAccComputeFutureReservation_sharedFutureReservationExample(t *testing.T
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeFutureReservationDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -232,7 +230,6 @@ func TestAccComputeFutureReservation_sharedFutureReservationExample(t *testing.T
 func testAccComputeFutureReservation_sharedFutureReservationExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_project" "owner_project" {
-  provider = google-beta
   project_id      = "tf-test%{random_suffix}"
   name            = "tf-test%{random_suffix}"
   org_id          = "%{org_id}"
@@ -241,13 +238,11 @@ resource "google_project" "owner_project" {
 }
 
 resource "google_project_service" "compute" {
-  provider = google-beta
   project            = google_project.owner_project.project_id
   service            = "compute.googleapis.com"
 }
 
 resource "google_project" "guest_project" {
-  provider = google-beta
   project_id      = "tf-test-2%{random_suffix}"
   name            = "tf-test-2%{random_suffix}"
   org_id          = "%{org_id}"
@@ -255,7 +250,6 @@ resource "google_project" "guest_project" {
 }
 
 resource "google_org_policy_policy" "shared_future_reservation_org_policy" {
-  provider = google-beta
   name   = "projects/${google_project.owner_project.project_id}/policies/compute.sharedReservationsOwnerProjects"
   parent = "projects/${google_project.owner_project.project_id}"
 
@@ -267,7 +261,6 @@ resource "google_org_policy_policy" "shared_future_reservation_org_policy" {
 }
 
 resource "google_compute_future_reservation" "gce_future_reservation" {
-  provider = google-beta
   project = google_project.owner_project.project_id
   name    = "%{future_reservation_name}"
   zone    = "us-central1-a"
