@@ -122,7 +122,7 @@ func TestAccComputeNodeGroup_nodeGroupMaintenanceIntervalExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeNodeGroupDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -147,14 +147,12 @@ func TestAccComputeNodeGroup_nodeGroupMaintenanceIntervalExample(t *testing.T) {
 func testAccComputeNodeGroup_nodeGroupMaintenanceIntervalExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_node_template" "soletenant-tmpl" {
-  provider  = google-beta
   name      = "%{template_name}"
   region    = "us-central1"
   node_type = "c2-node-60-240"
 }
 
 resource "google_compute_node_group" "nodes" {
-  provider    = google-beta
   name        = "%{group_name}"
   zone        = "us-central1-c"
   description = "example google_compute_node_group for Terraform Google Provider"
