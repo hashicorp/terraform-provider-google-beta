@@ -80,6 +80,7 @@ fields:
     - api_field: sipConfig.inactiveStart
     - api_field: sipConfig.keepConversationRunning
     - api_field: sipConfig.maxAudioRecordingDuration
+    - api_field: sttConfig.alternativeLanguageCodes
     - api_field: sttConfig.audioEncoding
     - api_field: sttConfig.enableWordInfo
     - api_field: sttConfig.geminiAsrConfig.endOfSpeechSensitivity
