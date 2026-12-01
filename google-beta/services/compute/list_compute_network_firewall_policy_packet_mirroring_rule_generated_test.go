@@ -70,7 +70,7 @@ func TestAccComputeNetworkFirewallPolicyPacketMirroringRuleListQuery_generated(t
 			tfversion.SkipBelow(tfversion.Version1_14_0),
 		},
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeNetworkFirewallPolicyPacketMirroringRuleDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -108,7 +108,7 @@ func testAccComputeNetworkFirewallPolicyPacketMirroringRule_computeNetworkFirewa
 	return acctest.Nprintf(`
 variable "firewall_policy" { type = string }
 list "google_compute_network_firewall_policy_packet_mirroring_rule" "list_query" {
-    provider = google-beta
+    provider = google
 	limit = 10000
     config {
         firewall_policy = var.firewall_policy
