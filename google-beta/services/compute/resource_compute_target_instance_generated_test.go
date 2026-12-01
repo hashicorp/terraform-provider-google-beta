@@ -126,7 +126,7 @@ func TestAccComputeTargetInstance_targetInstanceCustomNetworkExample(t *testing.
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeTargetInstanceDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -145,25 +145,21 @@ func TestAccComputeTargetInstance_targetInstanceCustomNetworkExample(t *testing.
 func testAccComputeTargetInstance_targetInstanceCustomNetworkExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_target_instance" "custom_network" {
-  provider = google-beta
   name     = "%{target_name}"
   instance = google_compute_instance.target-vm.id
   network  = data.google_compute_network.target-vm.self_link
 }
 
 data "google_compute_network" "target-vm" {
-  provider = google-beta
   name = "default"
 }
 
 data "google_compute_image" "vmimage" {
-  provider = google-beta
   family  = "debian-12"
   project = "debian-cloud"
 }
 
 resource "google_compute_instance" "target-vm" {
-  provider = google-beta
   name         = "%{instance_name}"
   machine_type = "e2-medium"
   zone         = "us-central1-a"
@@ -197,7 +193,7 @@ func TestAccComputeTargetInstance_targetInstanceWithSecurityPolicyExample(t *tes
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeTargetInstanceDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -216,14 +212,12 @@ func TestAccComputeTargetInstance_targetInstanceWithSecurityPolicyExample(t *tes
 func testAccComputeTargetInstance_targetInstanceWithSecurityPolicyExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_network" "default" {
-  provider                = google-beta
   name                    = "%{network_name}"
   auto_create_subnetworks = false
   routing_mode            = "REGIONAL"
 }
       
 resource "google_compute_subnetwork" "default" {
-  provider                   = google-beta
   name                       = "%{subnetname_name}"
   ip_cidr_range              = "10.1.2.0/24"
   network                    = google_compute_network.default.id
@@ -234,13 +228,11 @@ resource "google_compute_subnetwork" "default" {
 }
 
 data "google_compute_image" "vmimage" {
-  provider = google-beta
   family   = "debian-13"
   project  = "debian-cloud"
 }
 
 resource "google_compute_instance" "target-vm" {
-  provider     = google-beta
   name         = "%{instance_name}"
   machine_type = "e2-medium"
   zone         = "southamerica-west1-a"
@@ -260,7 +252,6 @@ resource "google_compute_instance" "target-vm" {
 }
 
 resource "google_compute_region_security_policy" "policyddosprotection" {
-  provider    = google-beta
   region      = "southamerica-west1"
   name        = "tf-test-policyddos%{random_suffix}"
   description = "ddos protection security policy to set target instance"
@@ -271,14 +262,12 @@ resource "google_compute_region_security_policy" "policyddosprotection" {
 }
 
 resource "google_compute_network_edge_security_service" "edge_sec_service" {
-  provider        = google-beta
   region          = "southamerica-west1"
   name            = "tf-test-edgesec%{random_suffix}"
   security_policy = google_compute_region_security_policy.policyddosprotection.self_link
 }
 
 resource "google_compute_region_security_policy" "regionsecuritypolicy" {
-  provider    = google-beta
   name        = "%{region_sec_policy}"
   region      = "southamerica-west1"
   description = "basic security policy for target instance"
@@ -287,7 +276,6 @@ resource "google_compute_region_security_policy" "regionsecuritypolicy" {
 }
 
 resource "google_compute_target_instance" "default" {
-  provider        = google-beta
   name            = "%{target_name}"
   zone            = "southamerica-west1-a"
   instance        = google_compute_instance.target-vm.id
