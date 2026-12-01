@@ -53,6 +53,8 @@ import (
 	"google.golang.org/api/googleapi"
 )
 
+const ComputeGlobalForwardingRuleApiVersion = "2026-11-01"
+
 var (
 	_ = bytes.Clone
 	_ = context.WithCancel
@@ -762,7 +764,7 @@ func resourceComputeGlobalForwardingRuleCreate(d *schema.ResourceData, meta inte
 		Body:       obj,
 		Timeout:    d.Timeout(schema.TimeoutCreate),
 		Headers:    headers,
-		ApiVersion: "2026-11-01",
+		ApiVersion: ComputeGlobalForwardingRuleApiVersion,
 	})
 	if err != nil {
 		return fmt.Errorf("Error creating GlobalForwardingRule: %s", err)
@@ -816,7 +818,7 @@ func resourceComputeGlobalForwardingRuleCreate(d *schema.ResourceData, meta inte
 			RawURL:     url,
 			UserAgent:  userAgent,
 			Body:       obj,
-			ApiVersion: "2026-11-01",
+			ApiVersion: ComputeGlobalForwardingRuleApiVersion,
 		})
 		if err != nil {
 			return fmt.Errorf("Error adding labels to ComputeGlobalForwardingRule %q: %s", d.Id(), err)
@@ -900,7 +902,7 @@ func resourceComputeGlobalForwardingRuleRead(d *schema.ResourceData, meta interf
 		RawURL:     url,
 		UserAgent:  userAgent,
 		Headers:    headers,
-		ApiVersion: "2026-11-01",
+		ApiVersion: ComputeGlobalForwardingRuleApiVersion,
 	})
 	if err != nil {
 		return transport_tpg.HandleNotFoundError(err, d, fmt.Sprintf("ComputeGlobalForwardingRule %q", d.Id()))
@@ -1032,7 +1034,7 @@ func resourceComputeGlobalForwardingRuleUpdate(d *schema.ResourceData, meta inte
 			UserAgent:  userAgent,
 			Body:       obj,
 			Timeout:    d.Timeout(schema.TimeoutUpdate),
-			ApiVersion: "2026-11-01",
+			ApiVersion: ComputeGlobalForwardingRuleApiVersion,
 			Headers:    headers,
 		})
 		if err != nil {
@@ -1078,7 +1080,7 @@ func resourceComputeGlobalForwardingRuleUpdate(d *schema.ResourceData, meta inte
 			UserAgent:  userAgent,
 			Body:       obj,
 			Timeout:    d.Timeout(schema.TimeoutUpdate),
-			ApiVersion: "2026-11-01",
+			ApiVersion: ComputeGlobalForwardingRuleApiVersion,
 			Headers:    headers,
 		})
 		if err != nil {
@@ -1136,7 +1138,7 @@ func resourceComputeGlobalForwardingRuleUpdate(d *schema.ResourceData, meta inte
 			UserAgent:  userAgent,
 			Body:       obj,
 			Timeout:    d.Timeout(schema.TimeoutUpdate),
-			ApiVersion: "2026-11-01",
+			ApiVersion: ComputeGlobalForwardingRuleApiVersion,
 			Headers:    headers,
 		})
 		if err != nil {
@@ -1203,7 +1205,7 @@ func resourceComputeGlobalForwardingRuleDelete(d *schema.ResourceData, meta inte
 		Body:       obj,
 		Timeout:    d.Timeout(schema.TimeoutDelete),
 		Headers:    headers,
-		ApiVersion: "2026-11-01",
+		ApiVersion: ComputeGlobalForwardingRuleApiVersion,
 	})
 	if err != nil {
 		return transport_tpg.HandleNotFoundError(err, d, "GlobalForwardingRule")

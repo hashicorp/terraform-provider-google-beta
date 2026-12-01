@@ -65,7 +65,7 @@ func TestAccComputeGlobalAddress_globalAddressBasicExample(t *testing.T) {
 		"random_suffix":       randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/addresses", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/addresses", compute.ComputeGlobalAddressApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -110,7 +110,7 @@ func TestAccComputeGlobalAddress_globalAddressPrivateServicesConnectExample(t *t
 		"random_suffix":       randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/addresses", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/addresses", compute.ComputeGlobalAddressApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -167,7 +167,7 @@ func TestAccComputeGlobalAddress_globalAddressPscInternalRangeExample(t *testing
 		"random_suffix":       randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/addresses", "2026-11-01")
+	acctest.AssertRequestApiVersion(t, "projects/{{project}}/global/addresses", compute.ComputeGlobalAddressApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -248,7 +248,7 @@ func testAccCheckComputeGlobalAddressDestroyProducer(t *testing.T) func(s *terra
 				Project:    billingProject,
 				RawURL:     url,
 				UserAgent:  config.UserAgent,
-				ApiVersion: "2026-11-01",
+				ApiVersion: compute.ComputeGlobalAddressApiVersion,
 			})
 			if err == nil {
 				return fmt.Errorf("ComputeGlobalAddress still exists at %s", url)
