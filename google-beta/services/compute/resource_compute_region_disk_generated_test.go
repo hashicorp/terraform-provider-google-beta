@@ -32,6 +32,8 @@ import (
 	"github.com/hashicorp/terraform-provider-google-beta/google-beta/acctest"
 	"github.com/hashicorp/terraform-provider-google-beta/google-beta/envvar"
 	"github.com/hashicorp/terraform-provider-google-beta/google-beta/services/compute"
+	"github.com/hashicorp/terraform-provider-google-beta/google-beta/services/kms"
+	"github.com/hashicorp/terraform-provider-google-beta/google-beta/services/resourcemanager"
 	"github.com/hashicorp/terraform-provider-google-beta/google-beta/tpgresource"
 	transport_tpg "github.com/hashicorp/terraform-provider-google-beta/google-beta/transport"
 
@@ -78,7 +80,7 @@ func TestAccComputeRegionDisk_regionDiskBasicExample(t *testing.T) {
 				ResourceName:            "google_compute_region_disk.regiondisk",
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "terraform_labels", "type"},
+				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "source_machine_image_encryption_key", "terraform_labels", "type"},
 			},
 			{
 				ResourceName:       "google_compute_region_disk.regiondisk",
@@ -142,7 +144,7 @@ func TestAccComputeRegionDisk_regionDiskDiskEncryptionKeyWoExample(t *testing.T)
 				ResourceName:            "google_compute_region_disk.regiondisk",
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "terraform_labels", "type"},
+				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "source_machine_image_encryption_key", "terraform_labels", "type"},
 			},
 			{
 				ResourceName:       "google_compute_region_disk.regiondisk",
@@ -210,7 +212,7 @@ func TestAccComputeRegionDisk_regionDiskRsaEncryptedKeyWoExample(t *testing.T) {
 				ResourceName:            "google_compute_region_disk.regiondisk",
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "terraform_labels", "type"},
+				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "source_machine_image_encryption_key", "terraform_labels", "type"},
 			},
 			{
 				ResourceName:       "google_compute_region_disk.regiondisk",
@@ -277,7 +279,7 @@ func TestAccComputeRegionDisk_regionDiskAsyncExample(t *testing.T) {
 				ResourceName:            "google_compute_region_disk.primary",
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "terraform_labels", "type"},
+				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "source_machine_image_encryption_key", "terraform_labels", "type"},
 			},
 			{
 				ResourceName:       "google_compute_region_disk.primary",
@@ -337,7 +339,7 @@ func TestAccComputeRegionDisk_regionDiskFeaturesExample(t *testing.T) {
 				ResourceName:            "google_compute_region_disk.regiondisk",
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "terraform_labels", "type"},
+				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "source_machine_image_encryption_key", "terraform_labels", "type"},
 			},
 			{
 				ResourceName:       "google_compute_region_disk.regiondisk",
@@ -398,7 +400,7 @@ func TestAccComputeRegionDisk_regionDiskHyperdiskBalancedHaWriteManyExample(t *t
 				ResourceName:            "google_compute_region_disk.primary",
 				ImportState:             true,
 				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "terraform_labels", "type"},
+				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "source_machine_image_encryption_key", "terraform_labels", "type"},
 			},
 			{
 				ResourceName:       "google_compute_region_disk.primary",
@@ -418,6 +420,105 @@ resource "google_compute_region_disk" "primary" {
   region                    = "us-central1"
   replica_zones = ["us-central1-a", "us-central1-f"]
   access_mode = "READ_WRITE_MANY"
+}
+`, context)
+}
+
+func TestAccComputeRegionDisk_regionDiskSourceMachineImageExample(t *testing.T) {
+	t.Parallel()
+	resourcemanager.BootstrapIamMembers(t, []resourcemanager.IamMember{
+		{
+			Member: "serviceAccount:service-{project_number}@compute-system.iam.gserviceaccount.com",
+			Role:   "roles/cloudkms.cryptoKeyEncrypterDecrypter",
+		},
+		{
+			Member: "serviceAccount:{project_number}-compute@developer.gserviceaccount.com",
+			Role:   "roles/cloudkms.cryptoKeyEncrypterDecrypter",
+		},
+	})
+
+	randomSuffix := acctest.RandString(t, 10)
+
+	context := map[string]interface{}{
+		"disk_device_name":   "tf-test-my-disk-device" + randomSuffix,
+		"kms_key_name":       kms.BootstrapKMSKey(t).CryptoKey.Name,
+		"machine_image_name": "tf-test-my-machine-image" + randomSuffix,
+		"region_disk_name":   "tf-test-my-region-disk" + randomSuffix,
+		"vm_name":            "tf-test-my-vm" + randomSuffix,
+		"random_suffix":      randomSuffix,
+	}
+
+	acctest.VcrTest(t, resource.TestCase{
+		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		CheckDestroy:             testAccCheckComputeRegionDiskDestroyProducer(t),
+		Steps: []resource.TestStep{
+			{
+				Config: testAccComputeRegionDisk_regionDiskSourceMachineImageExample(context),
+			},
+			{
+				ResourceName:            "google_compute_region_disk.regiondisk",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"disk_encryption_key.0.raw_key_wo", "disk_encryption_key.0.raw_key_wo_version", "disk_encryption_key.0.rsa_encrypted_key_wo", "disk_encryption_key.0.rsa_encrypted_key_wo_version", "erase_windows_vss_signature", "interface", "labels", "region", "snapshot", "source_image_encryption_key", "source_machine_image_encryption_key", "terraform_labels", "type"},
+			},
+			{
+				ResourceName:       "google_compute_region_disk.regiondisk",
+				ImportState:        true,
+				ExpectNonEmptyPlan: true,
+				ImportStateKind:    resource.ImportBlockWithResourceIdentity,
+			},
+		},
+	})
+}
+
+func testAccComputeRegionDisk_regionDiskSourceMachineImageExample(context map[string]interface{}) string {
+	return acctest.Nprintf(`
+data "google_compute_default_service_account" "default" {
+  provider = google-beta
+}
+
+resource "google_compute_instance" "vm" {
+  provider     = google-beta
+  name         = "%{vm_name}"
+  machine_type = "e2-micro"
+  zone         = "us-central1-a"
+
+  boot_disk {
+    device_name = "%{disk_device_name}"
+    initialize_params {
+      image = "debian-cloud/debian-13"
+    }
+  }
+
+  network_interface {
+    network = "default"
+  }
+}
+
+resource "google_compute_machine_image" "image" {
+  provider        = google-beta
+  name            = "%{machine_image_name}"
+  source_instance = google_compute_instance.vm.self_link
+
+  machine_image_encryption_key {
+    kms_key_name = "%{kms_key_name}"
+  }
+}
+
+resource "google_compute_region_disk" "regiondisk" {
+  provider                              = google-beta
+  name                                  = "%{region_disk_name}"
+  region                                = "us-central1"
+  replica_zones                         = ["us-central1-a", "us-central1-f"]
+  type                                  = "pd-ssd"
+  source_machine_image                  = google_compute_machine_image.image.self_link
+  source_machine_image_disk_device_name = google_compute_instance.vm.boot_disk[0].device_name
+
+  source_machine_image_encryption_key {
+    kms_key_name            = "%{kms_key_name}"
+    kms_key_service_account = data.google_compute_default_service_account.default.email
+  }
 }
 `, context)
 }
