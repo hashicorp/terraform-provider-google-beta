@@ -132,7 +132,7 @@ func TestAccComputeRegionNetworkFirewallPolicyAssociation_regionNetworkFirewallP
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeRegionNetworkFirewallPolicyAssociationDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -157,7 +157,6 @@ func TestAccComputeRegionNetworkFirewallPolicyAssociation_regionNetworkFirewallP
 func testAccComputeRegionNetworkFirewallPolicyAssociation_regionNetworkFirewallPolicyAssociationPriorityExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_region_network_firewall_policy" "policy" {
-  provider = google-beta
   name = "%{policy_name}"
   project = "%{project_name}"
   description = "Sample global network firewall policy"
@@ -165,13 +164,11 @@ resource "google_compute_region_network_firewall_policy" "policy" {
 }
 
 resource "google_compute_network" "network" {
-  provider = google-beta
   name = "%{network_name}"
   auto_create_subnetworks = false
 }
 
 resource "google_compute_region_network_firewall_policy_association" "association" {
-  provider = google-beta
   name = "%{association_name}"
   project = "%{project_name}"
   attachment_target = google_compute_network.network.id
