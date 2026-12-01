@@ -129,7 +129,7 @@ func TestAccComputeSnapshot_snapshotBasic2Example(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeSnapshotDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -154,7 +154,6 @@ func TestAccComputeSnapshot_snapshotBasic2Example(t *testing.T) {
 func testAccComputeSnapshot_snapshotBasic2Example(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_snapshot" "snapshot" {
-  provider    = google-beta
   name        = "%{snapshot_name}"
   source_disk = google_compute_disk.persistent.id
   zone        = "us-central1-a"
@@ -166,13 +165,11 @@ resource "google_compute_snapshot" "snapshot" {
 }
 
 data "google_compute_image" "debian" {
-  provider = google-beta
   family  = "debian-13"
   project = "debian-cloud"
 }
 
 resource "google_compute_disk" "persistent" {
-  provider = google-beta
   name  = "%{disk_name}"
   image = data.google_compute_image.debian.self_link
   size  = 10
