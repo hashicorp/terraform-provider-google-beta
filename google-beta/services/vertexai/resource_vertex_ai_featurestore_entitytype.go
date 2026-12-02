@@ -270,9 +270,9 @@ If both FeaturestoreMonitoringConfig.SnapshotAnalysis.monitoring_interval_days a
 			},
 			"offline_storage_ttl_days": {
 				Type:        schema.TypeInt,
+				Computed:    true,
 				Optional:    true,
 				Description: `Config for data retention policy in offline storage. TTL in days for feature values that will be stored in offline storage. The Feature Store offline storage periodically removes obsolete feature values older than offlineStorageTtlDays since the feature generation time. If unset (or explicitly set to 0), default to 4000 days TTL.`,
-				Default:     4000,
 			},
 			"create_time": {
 				Type:        schema.TypeString,
