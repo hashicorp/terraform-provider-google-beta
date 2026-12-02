@@ -70,7 +70,7 @@ func TestAccTpuV2QueuedResource_tpuV2QueuedResourceBasicExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckTpuV2QueuedResourceDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -95,19 +95,17 @@ func TestAccTpuV2QueuedResource_tpuV2QueuedResourceBasicExample(t *testing.T) {
 func testAccTpuV2QueuedResource_tpuV2QueuedResourceBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_tpu_v2_queued_resource" "qr" {
-  provider = google-beta
-
   name    = "%{qr_name}"
-  zone    = "us-central1-c"
+  zone    = "us-central1-a"
   project = "%{project}"
 
   tpu {
     node_spec {
-      parent  = "projects/%{project}/locations/us-central1-c"
+      parent  = "projects/%{project}/locations/us-central1-a"
       node_id = "%{tpu_name}"
       node {
-        runtime_version  = "tpu-vm-tf-2.13.0"
-        accelerator_type = "v2-8"
+        runtime_version  = "v5e-ubuntu-2204"
+        accelerator_type = "v5litepod-4"
         description      = "Text description of the TPU."
       }
     }
@@ -133,7 +131,7 @@ func TestAccTpuV2QueuedResource_tpuV2QueuedResourceFullExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckTpuV2QueuedResourceDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -158,19 +156,17 @@ func TestAccTpuV2QueuedResource_tpuV2QueuedResourceFullExample(t *testing.T) {
 func testAccTpuV2QueuedResource_tpuV2QueuedResourceFullExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_tpu_v2_queued_resource" "qr" {
-  provider = google-beta
-
   name    = "%{qr_name}"
-  zone    = "us-central1-c"
+  zone    = "us-central1-a"
   project = "%{project}"
 
   tpu {
     node_spec {
-      parent  = "projects/%{project}/locations/us-central1-c"
+      parent  = "projects/%{project}/locations/us-central1-a"
       node_id = "%{tpu_name}"
       node {
-        runtime_version  = "tpu-vm-tf-2.13.0"
-        accelerator_type = "v2-8"
+        runtime_version  = "v5e-ubuntu-2204"
+        accelerator_type = "v5litepod-4"
         description      = "Text description of the TPU."
 
         network_config {
@@ -186,8 +182,6 @@ resource "google_tpu_v2_queued_resource" "qr" {
 }
 
 resource "google_compute_subnetwork" "subnet" {
-  provider = google-beta
-
   name          = "%{subnet_name}"
   ip_cidr_range = "10.0.0.0/16"
   region        = "us-central1"
@@ -195,8 +189,6 @@ resource "google_compute_subnetwork" "subnet" {
 }
 
 resource "google_compute_network" "network" {
-  provider = google-beta
-
   name                    = "%{network_name}"
   auto_create_subnetworks = false
 }
