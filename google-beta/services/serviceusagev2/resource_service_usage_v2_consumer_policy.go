@@ -494,9 +494,11 @@ func resourceServiceUsageV2ConsumerPolicyCreate(d *schema.ResourceData, meta int
 
 	if err != nil {
 		err = resourceServiceUsageV2ConsumerPolicyPostCreateFailure(d, meta, err)
-		// The resource didn't actually create
-		d.SetId("")
-		return fmt.Errorf("Error waiting to create ConsumerPolicy: %s", err)
+		if err != nil {
+			// The resource didn't actually create
+			d.SetId("")
+			return fmt.Errorf("Error waiting to create ConsumerPolicy: %s", err)
+		}
 	}
 
 	log.Printf("[DEBUG] Finished creating ConsumerPolicy %q: %#v", d.Id(), res)
@@ -757,7 +759,9 @@ func resourceServiceUsageV2ConsumerPolicyUpdate(d *schema.ResourceData, meta int
 
 	if err != nil {
 		err = resourceServiceUsageV2ConsumerPolicyPostUpdateFailure(d, meta, err)
-		return err
+		if err != nil {
+			return err
+		}
 	}
 
 	return resourceServiceUsageV2ConsumerPolicyRead(d, meta)
@@ -880,7 +884,9 @@ func resourceServiceUsageV2ConsumerPolicyDelete(d *schema.ResourceData, meta int
 
 	if err != nil {
 		err = resourceServiceUsageV2ConsumerPolicyPostDeleteFailure(d, meta, err)
-		return err
+		if err != nil {
+			return err
+		}
 	}
 
 	log.Printf("[DEBUG] Finished deleting ConsumerPolicy %q: %#v", d.Id(), res)
