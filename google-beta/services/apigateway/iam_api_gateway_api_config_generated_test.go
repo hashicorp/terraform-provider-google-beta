@@ -54,7 +54,7 @@ func TestAccApiGatewayApiConfigIamBindingGenerated(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccApiGatewayApiConfigIamBinding_basicGenerated(context),
@@ -81,7 +81,7 @@ func TestAccApiGatewayApiConfigIamMemberGenerated(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				// Test Iam Member creation (no update for member, no need to test)
@@ -104,7 +104,7 @@ func TestAccApiGatewayApiConfigIamPolicyGenerated(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccApiGatewayApiConfigIamPolicy_basicGenerated(context),
@@ -120,12 +120,10 @@ func TestAccApiGatewayApiConfigIamPolicyGenerated(t *testing.T) {
 func testAccApiGatewayApiConfigIamMember_basicGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_cfg" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_cfg" {
-  provider = google-beta
   api = google_api_gateway_api.api_cfg.api_id
   api_config_id = "%{config_id}"
 
@@ -141,7 +139,6 @@ resource "google_api_gateway_api_config" "api_cfg" {
 }
 
 resource "google_api_gateway_api_config_iam_member" "foo" {
-  provider = google-beta
   api = google_api_gateway_api_config.api_cfg.api
   api_config = google_api_gateway_api_config.api_cfg.api_config_id
   role = "%{role}"
@@ -153,12 +150,10 @@ resource "google_api_gateway_api_config_iam_member" "foo" {
 func testAccApiGatewayApiConfigIamPolicy_basicGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_cfg" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_cfg" {
-  provider = google-beta
   api = google_api_gateway_api.api_cfg.api_id
   api_config_id = "%{config_id}"
 
@@ -174,7 +169,6 @@ resource "google_api_gateway_api_config" "api_cfg" {
 }
 
 data "google_iam_policy" "foo" {
-  provider = google-beta
   binding {
     role = "%{role}"
     members = ["user:admin@hashicorptest.com"]
@@ -182,14 +176,12 @@ data "google_iam_policy" "foo" {
 }
 
 resource "google_api_gateway_api_config_iam_policy" "foo" {
-  provider = google-beta
   api = google_api_gateway_api_config.api_cfg.api
   api_config = google_api_gateway_api_config.api_cfg.api_config_id
   policy_data = data.google_iam_policy.foo.policy_data
 }
 
 data "google_api_gateway_api_config_iam_policy" "foo" {
-  provider = google-beta
   api = google_api_gateway_api_config.api_cfg.api
   api_config = google_api_gateway_api_config.api_cfg.api_config_id
   depends_on = [
@@ -202,12 +194,10 @@ data "google_api_gateway_api_config_iam_policy" "foo" {
 func testAccApiGatewayApiConfigIamPolicy_emptyBinding(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_cfg" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_cfg" {
-  provider = google-beta
   api = google_api_gateway_api.api_cfg.api_id
   api_config_id = "%{config_id}"
 
@@ -223,11 +213,9 @@ resource "google_api_gateway_api_config" "api_cfg" {
 }
 
 data "google_iam_policy" "foo" {
-  provider = google-beta
 }
 
 resource "google_api_gateway_api_config_iam_policy" "foo" {
-  provider = google-beta
   api = google_api_gateway_api_config.api_cfg.api
   api_config = google_api_gateway_api_config.api_cfg.api_config_id
   policy_data = data.google_iam_policy.foo.policy_data
@@ -238,12 +226,10 @@ resource "google_api_gateway_api_config_iam_policy" "foo" {
 func testAccApiGatewayApiConfigIamBinding_basicGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_cfg" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_cfg" {
-  provider = google-beta
   api = google_api_gateway_api.api_cfg.api_id
   api_config_id = "%{config_id}"
 
@@ -259,7 +245,6 @@ resource "google_api_gateway_api_config" "api_cfg" {
 }
 
 resource "google_api_gateway_api_config_iam_binding" "foo" {
-  provider = google-beta
   api = google_api_gateway_api_config.api_cfg.api
   api_config = google_api_gateway_api_config.api_cfg.api_config_id
   role = "%{role}"
@@ -271,12 +256,10 @@ resource "google_api_gateway_api_config_iam_binding" "foo" {
 func testAccApiGatewayApiConfigIamBinding_updateGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_cfg" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_cfg" {
-  provider = google-beta
   api = google_api_gateway_api.api_cfg.api_id
   api_config_id = "%{config_id}"
 
@@ -292,7 +275,6 @@ resource "google_api_gateway_api_config" "api_cfg" {
 }
 
 resource "google_api_gateway_api_config_iam_binding" "foo" {
-  provider = google-beta
   api = google_api_gateway_api_config.api_cfg.api
   api_config = google_api_gateway_api_config.api_cfg.api_config_id
   role = "%{role}"

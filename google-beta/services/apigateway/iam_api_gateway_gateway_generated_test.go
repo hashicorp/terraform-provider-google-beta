@@ -55,7 +55,7 @@ func TestAccApiGatewayGatewayIamBindingGenerated(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccApiGatewayGatewayIamBinding_basicGenerated(context),
@@ -83,7 +83,7 @@ func TestAccApiGatewayGatewayIamMemberGenerated(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				// Test Iam Member creation (no update for member, no need to test)
@@ -107,7 +107,7 @@ func TestAccApiGatewayGatewayIamPolicyGenerated(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccApiGatewayGatewayIamPolicy_basicGenerated(context),
@@ -123,12 +123,10 @@ func TestAccApiGatewayGatewayIamPolicyGenerated(t *testing.T) {
 func testAccApiGatewayGatewayIamMember_basicGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_gw" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_gw" {
-  provider = google-beta
   api = google_api_gateway_api.api_gw.api_id
   api_config_id = "%{config_id}"
 
@@ -144,13 +142,11 @@ resource "google_api_gateway_api_config" "api_gw" {
 }
 
 resource "google_api_gateway_gateway" "api_gw" {
-  provider = google-beta
   api_config = google_api_gateway_api_config.api_gw.id
   gateway_id = "%{gateway_id}"
 }
 
 resource "google_api_gateway_gateway_iam_member" "foo" {
-  provider = google-beta
   project = google_api_gateway_gateway.api_gw.project
   region = google_api_gateway_gateway.api_gw.region
   gateway = google_api_gateway_gateway.api_gw.gateway_id
@@ -163,12 +159,10 @@ resource "google_api_gateway_gateway_iam_member" "foo" {
 func testAccApiGatewayGatewayIamPolicy_basicGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_gw" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_gw" {
-  provider = google-beta
   api = google_api_gateway_api.api_gw.api_id
   api_config_id = "%{config_id}"
 
@@ -184,13 +178,11 @@ resource "google_api_gateway_api_config" "api_gw" {
 }
 
 resource "google_api_gateway_gateway" "api_gw" {
-  provider = google-beta
   api_config = google_api_gateway_api_config.api_gw.id
   gateway_id = "%{gateway_id}"
 }
 
 data "google_iam_policy" "foo" {
-  provider = google-beta
   binding {
     role = "%{role}"
     members = ["user:admin@hashicorptest.com"]
@@ -198,7 +190,6 @@ data "google_iam_policy" "foo" {
 }
 
 resource "google_api_gateway_gateway_iam_policy" "foo" {
-  provider = google-beta
   project = google_api_gateway_gateway.api_gw.project
   region = google_api_gateway_gateway.api_gw.region
   gateway = google_api_gateway_gateway.api_gw.gateway_id
@@ -206,7 +197,6 @@ resource "google_api_gateway_gateway_iam_policy" "foo" {
 }
 
 data "google_api_gateway_gateway_iam_policy" "foo" {
-  provider = google-beta
   project = google_api_gateway_gateway.api_gw.project
   region = google_api_gateway_gateway.api_gw.region
   gateway = google_api_gateway_gateway.api_gw.gateway_id
@@ -220,12 +210,10 @@ data "google_api_gateway_gateway_iam_policy" "foo" {
 func testAccApiGatewayGatewayIamPolicy_emptyBinding(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_gw" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_gw" {
-  provider = google-beta
   api = google_api_gateway_api.api_gw.api_id
   api_config_id = "%{config_id}"
 
@@ -241,17 +229,14 @@ resource "google_api_gateway_api_config" "api_gw" {
 }
 
 resource "google_api_gateway_gateway" "api_gw" {
-  provider = google-beta
   api_config = google_api_gateway_api_config.api_gw.id
   gateway_id = "%{gateway_id}"
 }
 
 data "google_iam_policy" "foo" {
-  provider = google-beta
 }
 
 resource "google_api_gateway_gateway_iam_policy" "foo" {
-  provider = google-beta
   project = google_api_gateway_gateway.api_gw.project
   region = google_api_gateway_gateway.api_gw.region
   gateway = google_api_gateway_gateway.api_gw.gateway_id
@@ -263,12 +248,10 @@ resource "google_api_gateway_gateway_iam_policy" "foo" {
 func testAccApiGatewayGatewayIamBinding_basicGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_gw" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_gw" {
-  provider = google-beta
   api = google_api_gateway_api.api_gw.api_id
   api_config_id = "%{config_id}"
 
@@ -284,13 +267,11 @@ resource "google_api_gateway_api_config" "api_gw" {
 }
 
 resource "google_api_gateway_gateway" "api_gw" {
-  provider = google-beta
   api_config = google_api_gateway_api_config.api_gw.id
   gateway_id = "%{gateway_id}"
 }
 
 resource "google_api_gateway_gateway_iam_binding" "foo" {
-  provider = google-beta
   project = google_api_gateway_gateway.api_gw.project
   region = google_api_gateway_gateway.api_gw.region
   gateway = google_api_gateway_gateway.api_gw.gateway_id
@@ -303,12 +284,10 @@ resource "google_api_gateway_gateway_iam_binding" "foo" {
 func testAccApiGatewayGatewayIamBinding_updateGenerated(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api_gw" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 
 resource "google_api_gateway_api_config" "api_gw" {
-  provider = google-beta
   api = google_api_gateway_api.api_gw.api_id
   api_config_id = "%{config_id}"
 
@@ -324,13 +303,11 @@ resource "google_api_gateway_api_config" "api_gw" {
 }
 
 resource "google_api_gateway_gateway" "api_gw" {
-  provider = google-beta
   api_config = google_api_gateway_api_config.api_gw.id
   gateway_id = "%{gateway_id}"
 }
 
 resource "google_api_gateway_gateway_iam_binding" "foo" {
-  provider = google-beta
   project = google_api_gateway_gateway.api_gw.project
   region = google_api_gateway_gateway.api_gw.region
   gateway = google_api_gateway_gateway.api_gw.gateway_id
