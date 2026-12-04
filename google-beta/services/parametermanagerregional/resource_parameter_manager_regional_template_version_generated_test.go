@@ -97,7 +97,7 @@ func TestAccParameterManagerRegionalRegionalTemplateVersion_regionalTemplateVers
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckParameterManagerRegionalRegionalTemplateVersionDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -202,13 +202,11 @@ func TestAccParameterManagerRegionalRegionalTemplateVersion_regionalTemplateVers
 func testAccParameterManagerRegionalRegionalTemplateVersion_regionalTemplateVersionBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_regional_template" "regional-template-basic" {
-  provider    = google-beta
   location    = "us-central1"
   template_id = "%{template_id}"
 }
 
 resource "google_parameter_manager_regional_template_version" "regional-template-version-basic" {
-  provider            = google-beta
   location            = "us-central1"
   template            = google_parameter_manager_regional_template.regional-template-basic.template_id
   template_version_id = "%{template_version_id}"
@@ -231,7 +229,7 @@ func TestAccParameterManagerRegionalRegionalTemplateVersion_regionalTemplateVers
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckParameterManagerRegionalRegionalTemplateVersionDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -256,14 +254,12 @@ func TestAccParameterManagerRegionalRegionalTemplateVersion_regionalTemplateVers
 func testAccParameterManagerRegionalRegionalTemplateVersion_regionalTemplateVersionWithJsonFormatExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_regional_template" "regional-template-basic" {
-  provider    = google-beta
   location    = "us-central1"
   template_id = "%{template_id}"
   format      = "TEMPLATE_FORMAT_JSON"
 }
 
 resource "google_parameter_manager_regional_template_version" "regional-template-version-with-json-format" {
-  provider            = google-beta
   location            = "us-central1"
   template            = google_parameter_manager_regional_template.regional-template-basic.template_id
   template_version_id = "%{template_version_id}"
@@ -296,7 +292,7 @@ func TestAccParameterManagerRegionalRegionalTemplateVersion_regionalTemplateVers
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckParameterManagerRegionalRegionalTemplateVersionDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -341,13 +337,11 @@ func TestAccParameterManagerRegionalRegionalTemplateVersion_regionalTemplateVers
 func testAccParameterManagerRegionalRegionalTemplateVersion_regionalTemplateVersionDisabledExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_regional_template" "regional-template-basic" {
-  provider    = google-beta
   location    = "us-central1"
   template_id = "%{template_id}"
 }
 
 resource "google_parameter_manager_regional_template_version" "regional-template-version-disabled" {
-  provider            = google-beta
   location            = "us-central1"
   template            = google_parameter_manager_regional_template.regional-template-basic.template_id
   template_version_id = "%{template_version_id}"
