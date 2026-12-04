@@ -116,7 +116,7 @@ func listAndActionComputeNetworkFirewallPolicy(action sweeper.ResourceAction) er
 		}
 
 		// Prepare list URL
-		listTemplate := "https://compute.googleapis.com/compute/beta/projects/{{project}}/global/firewallPolicies"
+		listTemplate := "https://compute.googleapis.com/compute/v1/projects/{{project}}/global/firewallPolicies"
 		listUrl, err := tpgresource.ReplaceVars(mockConfig, config, listTemplate)
 		if err != nil {
 			log.Printf("[INFO][SWEEPER_LOG] error preparing sweeper list url: %s", err)
@@ -212,7 +212,7 @@ func deleteResourceComputeNetworkFirewallPolicy(config *transport_tpg.Config, d 
 		return nil
 	}
 
-	deleteTemplate := "https://compute.googleapis.com/compute/beta/projects/{{project}}/global/firewallPolicies/{{name}}"
+	deleteTemplate := "https://compute.googleapis.com/compute/v1/projects/{{project}}/global/firewallPolicies/{{name}}"
 
 	url, err := tpgresource.ReplaceVars(d, config, deleteTemplate)
 	if err != nil {

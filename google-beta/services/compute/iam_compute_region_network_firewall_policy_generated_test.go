@@ -30,7 +30,7 @@ import (
 
 	"github.com/hashicorp/terraform-provider-google-beta/google-beta/acctest"
 	"github.com/hashicorp/terraform-provider-google-beta/google-beta/envvar"
-	"github.com/hashicorp/terraform-provider-google-beta/google-beta/services/compute"
+	_ "github.com/hashicorp/terraform-provider-google-beta/google-beta/services/compute"
 	"github.com/hashicorp/terraform-provider-google-beta/google-beta/tpgresource"
 )
 
@@ -53,8 +53,6 @@ func TestAccComputeRegionNetworkFirewallPolicyIamBindingGenerated(t *testing.T) 
 		"policy_name":   "tf-test-tf-test-policy" + randomSuffix,
 		"policy_source": "USER_DEFINED",
 	}
-
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/firewallPolicies", compute.ComputeRegionNetworkFirewallPolicyApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -96,8 +94,6 @@ func TestAccComputeRegionNetworkFirewallPolicyIamMemberGenerated(t *testing.T) {
 		"policy_source": "USER_DEFINED",
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/firewallPolicies", compute.ComputeRegionNetworkFirewallPolicyApiVersion)
-
 	acctest.VcrTest(t, resource.TestCase{
 		TerraformVersionChecks: []tfversion.TerraformVersionCheck{
 			tfversion.RequireAbove(tfversion.Version1_12_0), // resource identity min version
@@ -135,8 +131,6 @@ func TestAccComputeRegionNetworkFirewallPolicyIamPolicyGenerated(t *testing.T) {
 		"policy_name":   "tf-test-tf-test-policy" + randomSuffix,
 		"policy_source": "USER_DEFINED",
 	}
-
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/firewallPolicies", compute.ComputeRegionNetworkFirewallPolicyApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },

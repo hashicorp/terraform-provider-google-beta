@@ -68,8 +68,6 @@ func TestAccComputeRegionDisk_regionDiskBasicExample(t *testing.T) {
 		"random_suffix":    randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/disks", compute.ComputeRegionDiskApiVersion)
-
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
 		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
@@ -133,8 +131,6 @@ func TestAccComputeRegionDisk_regionDiskDiskEncryptionKeyWoExample(t *testing.T)
 		"snapshot_name":    "tf-test-my-snapshot" + randomSuffix,
 		"random_suffix":    randomSuffix,
 	}
-
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/disks", compute.ComputeRegionDiskApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -204,8 +200,6 @@ func TestAccComputeRegionDisk_regionDiskRsaEncryptedKeyWoExample(t *testing.T) {
 		"random_suffix":    randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/disks", compute.ComputeRegionDiskApiVersion)
-
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
 		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
@@ -273,8 +267,6 @@ func TestAccComputeRegionDisk_regionDiskAsyncExample(t *testing.T) {
 		"random_suffix":              randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/disks", compute.ComputeRegionDiskApiVersion)
-
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
 		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
@@ -334,8 +326,6 @@ func TestAccComputeRegionDisk_regionDiskFeaturesExample(t *testing.T) {
 		"region_disk_name": "tf-test-my-region-features-disk" + randomSuffix,
 		"random_suffix":    randomSuffix,
 	}
-
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/disks", compute.ComputeRegionDiskApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -398,8 +388,6 @@ func TestAccComputeRegionDisk_regionDiskHyperdiskBalancedHaWriteManyExample(t *t
 		"random_suffix":    randomSuffix,
 	}
 
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/disks", compute.ComputeRegionDiskApiVersion)
-
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
 		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
@@ -459,8 +447,6 @@ func TestAccComputeRegionDisk_regionDiskSourceMachineImageExample(t *testing.T) 
 		"vm_name":            "tf-test-my-vm" + randomSuffix,
 		"random_suffix":      randomSuffix,
 	}
-
-	acctest.AssertRequestApiVersion(t, "projects/{{project}}/regions/{{region}}/disks", compute.ComputeRegionDiskApiVersion)
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
@@ -556,12 +542,11 @@ func testAccCheckComputeRegionDiskDestroyProducer(t *testing.T) func(s *terrafor
 			}
 
 			_, err = transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-				Config:     config,
-				Method:     "GET",
-				Project:    billingProject,
-				RawURL:     url,
-				UserAgent:  config.UserAgent,
-				ApiVersion: compute.ComputeRegionDiskApiVersion,
+				Config:    config,
+				Method:    "GET",
+				Project:   billingProject,
+				RawURL:    url,
+				UserAgent: config.UserAgent,
 			})
 			if err == nil {
 				return fmt.Errorf("ComputeRegionDisk still exists at %s", url)
