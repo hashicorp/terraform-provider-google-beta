@@ -66,7 +66,7 @@ func TestAccNetworkSecurityAuthorizationPolicy_networkSecurityAuthorizationPolic
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckNetworkSecurityAuthorizationPolicyDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -91,7 +91,6 @@ func TestAccNetworkSecurityAuthorizationPolicy_networkSecurityAuthorizationPolic
 func testAccNetworkSecurityAuthorizationPolicy_networkSecurityAuthorizationPolicyBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_network_security_authorization_policy" "default" {
-  provider               = google-beta
   name                   = "%{resource_name}"
   labels                 = {
     foo = "bar"
@@ -120,7 +119,7 @@ func TestAccNetworkSecurityAuthorizationPolicy_networkSecurityAuthorizationPolic
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckNetworkSecurityAuthorizationPolicyDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -145,7 +144,6 @@ func TestAccNetworkSecurityAuthorizationPolicy_networkSecurityAuthorizationPolic
 func testAccNetworkSecurityAuthorizationPolicy_networkSecurityAuthorizationPolicyDestinationsExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_network_security_authorization_policy" "default" {
-  provider               = google-beta
   name                   = "%{resource_name}"
   labels                 = {
     foo = "bar"
