@@ -97,7 +97,7 @@ func TestAccParameterManagerTemplateVersion_templateVersionBasicExample(t *testi
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckParameterManagerTemplateVersionDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -202,12 +202,10 @@ func TestAccParameterManagerTemplateVersion_templateVersionBasicExample(t *testi
 func testAccParameterManagerTemplateVersion_templateVersionBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_template" "template-basic" {
-  provider    = google-beta
   template_id = "%{template_id}"
 }
 
 resource "google_parameter_manager_template_version" "template-version-basic" {
-  provider            = google-beta
   template            = google_parameter_manager_template.template-basic.template_id
   template_version_id = "%{template_version_id}"
   disabled            = %{disabled}
@@ -229,7 +227,7 @@ func TestAccParameterManagerTemplateVersion_templateVersionWithJsonFormatExample
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckParameterManagerTemplateVersionDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -254,13 +252,11 @@ func TestAccParameterManagerTemplateVersion_templateVersionWithJsonFormatExample
 func testAccParameterManagerTemplateVersion_templateVersionWithJsonFormatExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_template" "template-basic" {
-  provider    = google-beta
   template_id = "%{template_id}"
   format      = "TEMPLATE_FORMAT_JSON"
 }
 
 resource "google_parameter_manager_template_version" "template-version-with-json-format" {
-  provider            = google-beta
   template            = google_parameter_manager_template.template-basic.template_id
   template_version_id = "%{template_version_id}"
   template_data = jsonencode({
@@ -292,7 +288,7 @@ func TestAccParameterManagerTemplateVersion_templateVersionDisabledExample(t *te
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckParameterManagerTemplateVersionDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -337,12 +333,10 @@ func TestAccParameterManagerTemplateVersion_templateVersionDisabledExample(t *te
 func testAccParameterManagerTemplateVersion_templateVersionDisabledExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_template" "template-basic" {
-  provider    = google-beta
   template_id = "%{template_id}"
 }
 
 resource "google_parameter_manager_template_version" "template-version-disabled" {
-  provider            = google-beta
   template            = google_parameter_manager_template.template-basic.template_id
   template_version_id = "%{template_version_id}"
   disabled            = %{disabled}
