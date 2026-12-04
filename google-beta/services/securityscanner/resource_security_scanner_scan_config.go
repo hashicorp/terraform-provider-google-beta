@@ -216,7 +216,7 @@ in GCP.`,
 				Type:     schema.TypeList,
 				Optional: true,
 				Description: `The blacklist URL patterns as described in
-https://cloud.google.com/security-scanner/docs/excluded-urls`,
+https://cloud.google.com/security-command-center/docs/how-to-use-web-security-scanner#excluding_urls`,
 				Elem: &schema.Schema{
 					Type: schema.TypeString,
 				},

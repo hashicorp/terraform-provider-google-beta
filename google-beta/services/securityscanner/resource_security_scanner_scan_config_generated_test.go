@@ -68,8 +68,11 @@ func TestAccSecurityScannerScanConfig_scanConfigBasicExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
-		CheckDestroy:             testAccCheckSecurityScannerScanConfigDestroyProducer(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
+		ExternalProviders: map[string]resource.ExternalProvider{
+			"time": {},
+		},
+		CheckDestroy: testAccCheckSecurityScannerScanConfigDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccSecurityScannerScanConfig_scanConfigBasicExample(context),
@@ -92,15 +95,19 @@ func TestAccSecurityScannerScanConfig_scanConfigBasicExample(t *testing.T) {
 func testAccSecurityScannerScanConfig_scanConfigBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_address" "scanner_static_ip" {
-  provider = google-beta
   name     = "%{address_name}"
 }
 
+resource "time_sleep" "wait_15_seconds" {
+  create_duration = "15s"
+  depends_on      = [google_compute_address.scanner_static_ip]
+}
+
 resource "google_security_scanner_scan_config" "scan-config" {
-  provider         = google-beta
   display_name     = "%{scan_config_name}"
   starting_urls    = ["http://${google_compute_address.scanner_static_ip.address}"]
   target_platforms = ["COMPUTE"]
+  depends_on       = [time_sleep.wait_15_seconds]
 }
 `, context)
 }
@@ -118,7 +125,7 @@ func TestAccSecurityScannerScanConfig_scanConfigIgnoreHttpStatusErrorsExample(t 
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		ExternalProviders: map[string]resource.ExternalProvider{
 			"time": {},
 		},
@@ -145,7 +152,6 @@ func TestAccSecurityScannerScanConfig_scanConfigIgnoreHttpStatusErrorsExample(t 
 func testAccSecurityScannerScanConfig_scanConfigIgnoreHttpStatusErrorsExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_address" "scanner_static_ip" {
-  provider = google-beta
   name     = "%{address_name}"
 }
 
@@ -155,7 +161,6 @@ resource "time_sleep" "wait_15_seconds" {
 }
 
 resource "google_security_scanner_scan_config" "scan-config" {
-  provider                  = google-beta
   display_name              = "%{scan_config_name}"
   starting_urls             = ["http://${google_compute_address.scanner_static_ip.address}"]
   target_platforms          = ["COMPUTE"]
@@ -178,8 +183,11 @@ func TestAccSecurityScannerScanConfig_scanConfigStaticIpExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
-		CheckDestroy:             testAccCheckSecurityScannerScanConfigDestroyProducer(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
+		ExternalProviders: map[string]resource.ExternalProvider{
+			"time": {},
+		},
+		CheckDestroy: testAccCheckSecurityScannerScanConfigDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
 				Config: testAccSecurityScannerScanConfig_scanConfigStaticIpExample(context),
@@ -202,16 +210,20 @@ func TestAccSecurityScannerScanConfig_scanConfigStaticIpExample(t *testing.T) {
 func testAccSecurityScannerScanConfig_scanConfigStaticIpExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_compute_address" "scanner_static_ip" {
-  provider = google-beta
   name     = "%{address_name}"
 }
 
+resource "time_sleep" "wait_15_seconds" {
+  create_duration = "15s"
+  depends_on      = [google_compute_address.scanner_static_ip]
+}
+
 resource "google_security_scanner_scan_config" "scan-config" {
-  provider         = google-beta
   display_name     = "%{scan_config_name}"
   starting_urls    = ["http://${google_compute_address.scanner_static_ip.address}"]
   target_platforms = ["COMPUTE"]
   static_ip_scan   = true
+  depends_on       = [time_sleep.wait_15_seconds]
 }
 `, context)
 }
