@@ -42,7 +42,7 @@ func TestAccComputeInstanceFromMachineImage_basic(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeInstanceFromMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -71,7 +71,7 @@ func TestAccComputeInstanceFromMachineImage_maxRunDuration(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeInstanceFromMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -100,7 +100,7 @@ func TestAccComputeInstanceFromMachineImage_preemptionNoticeDuration(t *testing.
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeInstanceFromMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -131,7 +131,7 @@ func TestAccComputeInstanceFromMachineImage_terminationTime(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeInstanceFromMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -159,7 +159,7 @@ func TestAccComputeInstanceFromMachineImage_localSsdRecoveryTimeout(t *testing.T
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeInstanceFromMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -184,7 +184,7 @@ func TestAccComputeInstanceFromMachineImageWithOverride_localSsdRecoveryTimeout(
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeInstanceFromMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -243,7 +243,7 @@ func TestAccComputeInstanceFromMachineImage_overrideMetadataDotStartupScript(t *
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeInstanceFromMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -272,7 +272,7 @@ func TestAccComputeInstanceFromMachineImage_diffProject(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeInstanceFromMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -297,7 +297,7 @@ func TestAccComputeInstanceFromMachineImage_confidentialInstanceConfigMain(t *te
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckComputeInstanceFromMachineImageDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -551,8 +551,6 @@ func testAccCheckComputeInstanceFromMachineImageDestroyProducer(t *testing.T) fu
 func testAccComputeInstanceFromMachineImage_basic(instance, newInstance string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-12"
@@ -578,13 +576,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "foobar" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -605,8 +601,6 @@ resource "google_compute_instance_from_machine_image" "foobar" {
 func testAccComputeInstanceFromMachineImage_ConfidentialInstanceConfigEnable(instance string, newInstance string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm1" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "ubuntu-os-cloud/ubuntu-2204-lts"
@@ -634,13 +628,11 @@ resource "google_compute_instance" "vm1" {
 }
 
 resource "google_compute_machine_image" "foobar1" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm1.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar1" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -662,8 +654,6 @@ resource "google_compute_instance_from_machine_image" "foobar1" {
 func testAccComputeInstanceFromMachineImage_ConfidentialInstanceConfigEnableSev(instance string, newInstance string, confidentialInstanceType string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm2" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "ubuntu-os-cloud/ubuntu-2204-lts"
@@ -692,13 +682,11 @@ resource "google_compute_instance" "vm2" {
 }
 
 resource "google_compute_machine_image" "foobar2" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm2.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar2" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -718,8 +706,6 @@ resource "google_compute_instance_from_machine_image" "foobar2" {
 func testAccComputeInstanceFromMachineImage_ConfidentialInstanceConfigNoEnableSev(instance string, newInstance string, confidentialInstanceType string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm3" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "ubuntu-os-cloud/ubuntu-2204-lts"
@@ -746,13 +732,11 @@ resource "google_compute_instance" "vm3" {
 }
 
 resource "google_compute_machine_image" "foobar3" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm3.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar3" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -777,8 +761,6 @@ resource "google_compute_instance_from_machine_image" "foobar3" {
 func testAccComputeInstanceFromMachineImage_ConfidentialInstanceConfigSevSnp(instance string, newInstance string, confidentialInstanceType string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm4" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "ubuntu-os-cloud/ubuntu-2204-lts"
@@ -809,13 +791,11 @@ resource "google_compute_instance" "vm4" {
 }
 
 resource "google_compute_machine_image" "foobar4" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm4.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar4" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -838,8 +818,6 @@ resource "google_compute_instance_from_machine_image" "foobar4" {
 func testAccComputeInstanceFromMachineImage_ConfidentialInstanceConfigTdx(instance string, newInstance string, confidentialInstanceType string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm5" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "ubuntu-os-cloud/ubuntu-2204-jammy-v20240927"
@@ -867,13 +845,11 @@ resource "google_compute_instance" "vm5" {
 }
 
 resource "google_compute_machine_image" "foobar5" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm5.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar5" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -895,8 +871,6 @@ resource "google_compute_instance_from_machine_image" "foobar5" {
 func testAccComputeInstanceFromMachineImage_maxRunDuration(instance, newInstance string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-12"
@@ -921,13 +895,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "foobar" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -955,8 +927,6 @@ resource "google_compute_instance_from_machine_image" "foobar" {
 func testAccComputeInstanceFromMachineImage_preemptionNoticeDuration(instance, newInstance string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-12"
@@ -988,13 +958,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "foobar" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -1020,8 +988,6 @@ resource "google_compute_instance_from_machine_image" "foobar" {
 func testAccComputeInstanceFromMachineImage_terminationTime(instance, newInstance, terminationTime string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-12"
@@ -1048,13 +1014,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "foobar" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -1079,8 +1043,6 @@ resource "google_compute_instance_from_machine_image" "foobar" {
 func testAccComputeInstanceFromMachineImage_localSsdRecoveryTimeout(instance, newInstance string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-12"
@@ -1108,13 +1070,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "foobar" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -1133,8 +1093,6 @@ resource "google_compute_instance_from_machine_image" "foobar" {
 func testAccComputeInstanceFromMachineImageWithOverride_localSsdRecoveryTimeout(instance, newInstance string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-12"
@@ -1162,13 +1120,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "foobar" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -1261,8 +1217,6 @@ resource "google_compute_instance_from_machine_image" "foobar" {
 func testAccComputeInstanceFromMachineImage_overrideMetadataDotStartupScript(instanceName, generatedInstanceName string) string {
 	return fmt.Sprintf(`
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
-
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-12"
@@ -1283,13 +1237,11 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "foobar" {
-  provider        = google-beta
   name            = "%s"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
@@ -1306,7 +1258,6 @@ resource "google_compute_instance_from_machine_image" "foobar" {
 func testAccComputeInstanceFromMachineImage_diffProject(projectID, org, billingId, instance, newInstance string) string {
 	return fmt.Sprintf(`
 resource "google_project" "project" {
-	provider     = google-beta
 	project_id      = "%s"
 	name            = "%s"
 	org_id          = "%s"
@@ -1315,7 +1266,6 @@ resource "google_project" "project" {
 }
 
 resource "google_project_service" "service" {
-	provider     = google-beta
 	project = google_project.project.project_id
 	service = "compute.googleapis.com"
 	timeouts {
@@ -1326,7 +1276,6 @@ resource "google_project_service" "service" {
 }
 
 resource "google_project_service" "monitoring" {
-	provider     = google-beta
 	project = google_project.project.project_id
 	service = "monitoring.googleapis.com"
 	timeouts {
@@ -1339,7 +1288,6 @@ resource "google_project_service" "monitoring" {
 }
 
 resource "google_compute_instance" "vm" {
-  provider     = google-beta
   project = google_project.project.project_id
   boot_disk {
     initialize_params {
@@ -1368,14 +1316,12 @@ resource "google_compute_instance" "vm" {
 }
 
 resource "google_compute_machine_image" "foobar" {
-  provider        = google-beta
   project = google_project.project.project_id
   name            = "%s"
   source_instance = google_compute_instance.vm.self_link
 }
 
 resource "google_compute_instance_from_machine_image" "foobar" {
-  provider = google-beta
   name = "%s"
   zone = "us-central1-a"
 
