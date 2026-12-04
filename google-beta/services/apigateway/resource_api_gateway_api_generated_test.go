@@ -66,7 +66,7 @@ func TestAccApiGatewayApi_apigatewayApiBasicExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckApiGatewayApiDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -91,7 +91,6 @@ func TestAccApiGatewayApi_apigatewayApiBasicExample(t *testing.T) {
 func testAccApiGatewayApi_apigatewayApiBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api" {
-  provider = google-beta
   api_id = "%{api_id}"
 }
 `, context)
@@ -109,7 +108,7 @@ func TestAccApiGatewayApi_apigatewayApiFullExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckApiGatewayApiDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -134,7 +133,6 @@ func TestAccApiGatewayApi_apigatewayApiFullExample(t *testing.T) {
 func testAccApiGatewayApi_apigatewayApiFullExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_api_gateway_api" "api" {
-  provider = google-beta
   api_id = "%{api_id}"
   display_name = "MM Dev API"
   labels = {
