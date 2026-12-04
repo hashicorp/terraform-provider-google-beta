@@ -67,7 +67,7 @@ func TestAccParameterManagerTemplate_templateConfigBasicExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckParameterManagerTemplateDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -92,7 +92,6 @@ func TestAccParameterManagerTemplate_templateConfigBasicExample(t *testing.T) {
 func testAccParameterManagerTemplate_templateConfigBasicExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_template" "template-basic" {
-  provider = google-beta
   template_id = "%{template_id}"
 }
 `, context)
@@ -110,7 +109,7 @@ func TestAccParameterManagerTemplate_templateWithFormatExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckParameterManagerTemplateDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -135,7 +134,6 @@ func TestAccParameterManagerTemplate_templateWithFormatExample(t *testing.T) {
 func testAccParameterManagerTemplate_templateWithFormatExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_template" "template-with-format" {
-  provider = google-beta
   template_id = "%{template_id}"
   format = "TEMPLATE_FORMAT_JSON"
 }
@@ -159,7 +157,7 @@ func TestAccParameterManagerTemplate_templateWithLabelsExample(t *testing.T) {
 
 	acctest.VcrTest(t, resource.TestCase{
 		PreCheck:                 func() { acctest.AccTestPreCheck(t) },
-		ProtoV5ProviderFactories: acctest.ProtoV5ProviderBetaFactories(t),
+		ProtoV5ProviderFactories: acctest.ProtoV5ProviderFactories(t),
 		CheckDestroy:             testAccCheckParameterManagerTemplateDestroyProducer(t),
 		Steps: []resource.TestStep{
 			{
@@ -204,7 +202,6 @@ func TestAccParameterManagerTemplate_templateWithLabelsExample(t *testing.T) {
 func testAccParameterManagerTemplate_templateWithLabelsExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_template" "template-with-labels" {
-  provider = google-beta
   template_id = "%{template_id}"
 
   labels = {
@@ -221,7 +218,6 @@ resource "google_parameter_manager_template" "template-with-labels" {
 func testAccParameterManagerTemplate_templateWithLabelsUpdateExample(context map[string]interface{}) string {
 	return acctest.Nprintf(`
 resource "google_parameter_manager_template" "template-with-labels" {
-  provider = google-beta
   template_id = "%{template_id}"
 
   labels = {
