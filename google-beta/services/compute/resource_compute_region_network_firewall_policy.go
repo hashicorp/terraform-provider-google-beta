@@ -53,7 +53,7 @@ import (
 	"google.golang.org/api/googleapi"
 )
 
-const ComputeRegionNetworkFirewallPolicyApiVersion = "2026-11-01"
+const ComputeRegionNetworkFirewallPolicyApiVersion = ""
 
 var (
 	_ = bytes.Clone
@@ -295,15 +295,14 @@ func resourceComputeRegionNetworkFirewallPolicyCreate(d *schema.ResourceData, me
 
 	headers := make(http.Header)
 	res, err := transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:     config,
-		Method:     "POST",
-		Project:    billingProject,
-		RawURL:     url,
-		UserAgent:  userAgent,
-		Body:       obj,
-		Timeout:    d.Timeout(schema.TimeoutCreate),
-		Headers:    headers,
-		ApiVersion: ComputeRegionNetworkFirewallPolicyApiVersion,
+		Config:    config,
+		Method:    "POST",
+		Project:   billingProject,
+		RawURL:    url,
+		UserAgent: userAgent,
+		Body:      obj,
+		Timeout:   d.Timeout(schema.TimeoutCreate),
+		Headers:   headers,
 	})
 	if err != nil {
 		return fmt.Errorf("Error creating RegionNetworkFirewallPolicy: %s", err)
@@ -379,13 +378,12 @@ func resourceComputeRegionNetworkFirewallPolicyRead(d *schema.ResourceData, meta
 
 	headers := make(http.Header)
 	res, err := transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:     config,
-		Method:     "GET",
-		Project:    billingProject,
-		RawURL:     url,
-		UserAgent:  userAgent,
-		Headers:    headers,
-		ApiVersion: ComputeRegionNetworkFirewallPolicyApiVersion,
+		Config:    config,
+		Method:    "GET",
+		Project:   billingProject,
+		RawURL:    url,
+		UserAgent: userAgent,
+		Headers:   headers,
 	})
 	if err != nil {
 		return transport_tpg.HandleNotFoundError(err, d, fmt.Sprintf("ComputeRegionNetworkFirewallPolicy %q", d.Id()))
@@ -518,15 +516,14 @@ func resourceComputeRegionNetworkFirewallPolicyUpdate(d *schema.ResourceData, me
 	}
 
 	res, err := transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:     config,
-		Method:     "PATCH",
-		Project:    billingProject,
-		RawURL:     url,
-		UserAgent:  userAgent,
-		Body:       obj,
-		Timeout:    d.Timeout(schema.TimeoutUpdate),
-		Headers:    headers,
-		ApiVersion: ComputeRegionNetworkFirewallPolicyApiVersion,
+		Config:    config,
+		Method:    "PATCH",
+		Project:   billingProject,
+		RawURL:    url,
+		UserAgent: userAgent,
+		Body:      obj,
+		Timeout:   d.Timeout(schema.TimeoutUpdate),
+		Headers:   headers,
 	})
 
 	if err != nil {
@@ -583,15 +580,14 @@ func resourceComputeRegionNetworkFirewallPolicyDelete(d *schema.ResourceData, me
 
 	log.Printf("[DEBUG] Deleting RegionNetworkFirewallPolicy %q", d.Id())
 	res, err := transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:     config,
-		Method:     "DELETE",
-		Project:    billingProject,
-		RawURL:     url,
-		UserAgent:  userAgent,
-		Body:       obj,
-		Timeout:    d.Timeout(schema.TimeoutDelete),
-		Headers:    headers,
-		ApiVersion: ComputeRegionNetworkFirewallPolicyApiVersion,
+		Config:    config,
+		Method:    "DELETE",
+		Project:   billingProject,
+		RawURL:    url,
+		UserAgent: userAgent,
+		Body:      obj,
+		Timeout:   d.Timeout(schema.TimeoutDelete),
+		Headers:   headers,
 	})
 	if err != nil {
 		return transport_tpg.HandleNotFoundError(err, d, "RegionNetworkFirewallPolicy")

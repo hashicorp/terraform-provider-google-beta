@@ -217,7 +217,7 @@ func resourceGoogleComputeBackendServiceBackendHash(v interface{}) int {
 	return tpgresource.Hashcode(buf.String())
 }
 
-const ComputeBackendServiceApiVersion = "2026-11-01"
+const ComputeBackendServiceApiVersion = ""
 
 var (
 	_ = bytes.Clone
@@ -2148,15 +2148,14 @@ func resourceComputeBackendServiceCreate(d *schema.ResourceData, meta interface{
 
 	headers := make(http.Header)
 	res, err := transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:     config,
-		Method:     "POST",
-		Project:    billingProject,
-		RawURL:     url,
-		UserAgent:  userAgent,
-		Body:       obj,
-		Timeout:    d.Timeout(schema.TimeoutCreate),
-		Headers:    headers,
-		ApiVersion: ComputeBackendServiceApiVersion,
+		Config:    config,
+		Method:    "POST",
+		Project:   billingProject,
+		RawURL:    url,
+		UserAgent: userAgent,
+		Body:      obj,
+		Timeout:   d.Timeout(schema.TimeoutCreate),
+		Headers:   headers,
 	})
 	if err != nil {
 		return fmt.Errorf("Error creating BackendService: %s", err)
@@ -2198,14 +2197,13 @@ func resourceComputeBackendServiceCreate(d *schema.ResourceData, meta interface{
 		}
 
 		res, err = transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-			Config:     config,
-			Method:     "POST",
-			Project:    project,
-			RawURL:     sUrl,
-			UserAgent:  userAgent,
-			Body:       sBody,
-			Headers:    headers,
-			ApiVersion: ComputeBackendServiceApiVersion,
+			Config:    config,
+			Method:    "POST",
+			Project:   project,
+			RawURL:    sUrl,
+			UserAgent: userAgent,
+			Body:      sBody,
+			Headers:   headers,
 		})
 
 		if err != nil {
@@ -2236,14 +2234,13 @@ func resourceComputeBackendServiceCreate(d *schema.ResourceData, meta interface{
 		}
 
 		res, err = transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-			Config:     config,
-			Method:     "POST",
-			Project:    project,
-			RawURL:     eUrl,
-			UserAgent:  userAgent,
-			Body:       eBody,
-			Headers:    headers,
-			ApiVersion: ComputeBackendServiceApiVersion,
+			Config:    config,
+			Method:    "POST",
+			Project:   project,
+			RawURL:    eUrl,
+			UserAgent: userAgent,
+			Body:      eBody,
+			Headers:   headers,
 		})
 		if err != nil {
 			return fmt.Errorf("Error setting Backend Service edge security policy: %w", err)
@@ -2303,13 +2300,12 @@ func resourceComputeBackendServiceRead(d *schema.ResourceData, meta interface{})
 
 	headers := make(http.Header)
 	res, err := transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:     config,
-		Method:     "GET",
-		Project:    billingProject,
-		RawURL:     url,
-		UserAgent:  userAgent,
-		Headers:    headers,
-		ApiVersion: ComputeBackendServiceApiVersion,
+		Config:    config,
+		Method:    "GET",
+		Project:   billingProject,
+		RawURL:    url,
+		UserAgent: userAgent,
+		Headers:   headers,
 	})
 	if err != nil {
 		return transport_tpg.HandleNotFoundError(err, d, fmt.Sprintf("ComputeBackendService %q", d.Id()))
@@ -2664,15 +2660,14 @@ func resourceComputeBackendServiceUpdate(d *schema.ResourceData, meta interface{
 	}
 
 	res, err := transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:     config,
-		Method:     "PUT",
-		Project:    billingProject,
-		RawURL:     url,
-		UserAgent:  userAgent,
-		Body:       obj,
-		Timeout:    d.Timeout(schema.TimeoutUpdate),
-		Headers:    headers,
-		ApiVersion: ComputeBackendServiceApiVersion,
+		Config:    config,
+		Method:    "PUT",
+		Project:   billingProject,
+		RawURL:    url,
+		UserAgent: userAgent,
+		Body:      obj,
+		Timeout:   d.Timeout(schema.TimeoutUpdate),
+		Headers:   headers,
 	})
 
 	if err != nil {
@@ -2708,14 +2703,13 @@ func resourceComputeBackendServiceUpdate(d *schema.ResourceData, meta interface{
 		}
 
 		res, err = transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-			Config:     config,
-			Method:     "POST",
-			Project:    project,
-			RawURL:     sUrl,
-			UserAgent:  userAgent,
-			Body:       sBody,
-			Headers:    headers,
-			ApiVersion: ComputeBackendServiceApiVersion,
+			Config:    config,
+			Method:    "POST",
+			Project:   project,
+			RawURL:    sUrl,
+			UserAgent: userAgent,
+			Body:      sBody,
+			Headers:   headers,
 		})
 
 		if err != nil {
@@ -2746,14 +2740,13 @@ func resourceComputeBackendServiceUpdate(d *schema.ResourceData, meta interface{
 		}
 
 		res, err = transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-			Config:     config,
-			Method:     "POST",
-			Project:    project,
-			RawURL:     eUrl,
-			UserAgent:  userAgent,
-			Body:       eBody,
-			Headers:    headers,
-			ApiVersion: ComputeBackendServiceApiVersion,
+			Config:    config,
+			Method:    "POST",
+			Project:   project,
+			RawURL:    eUrl,
+			UserAgent: userAgent,
+			Body:      eBody,
+			Headers:   headers,
 		})
 		if err != nil {
 			return fmt.Errorf("Error setting Backend Service edge security policy: %w", err)
@@ -2804,15 +2797,14 @@ func resourceComputeBackendServiceDelete(d *schema.ResourceData, meta interface{
 
 	log.Printf("[DEBUG] Deleting BackendService %q", d.Id())
 	res, err := transport_tpg.SendRequest(transport_tpg.SendRequestOptions{
-		Config:     config,
-		Method:     "DELETE",
-		Project:    billingProject,
-		RawURL:     url,
-		UserAgent:  userAgent,
-		Body:       obj,
-		Timeout:    d.Timeout(schema.TimeoutDelete),
-		Headers:    headers,
-		ApiVersion: ComputeBackendServiceApiVersion,
+		Config:    config,
+		Method:    "DELETE",
+		Project:   billingProject,
+		RawURL:    url,
+		UserAgent: userAgent,
+		Body:      obj,
+		Timeout:   d.Timeout(schema.TimeoutDelete),
+		Headers:   headers,
 	})
 	if err != nil {
 		return transport_tpg.HandleNotFoundError(err, d, "BackendService")
