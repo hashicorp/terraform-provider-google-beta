@@ -7,9 +7,7 @@ permissions: {}
 
 jobs:
   notify:
-    name: >-
-      notify ${{ github.event.number }} ${{ github.event.action }}
-      ${{ github.event.pull_request.draft }} ${{ github.base_ref }}
+    name: notify ${{ github.event.number }} ${{ github.event.pull_request.draft }} ${{ github.base_ref }}
     if: ${{ github.actor != 'modular-magician' }}
     runs-on: ubuntu-latest
     steps:
