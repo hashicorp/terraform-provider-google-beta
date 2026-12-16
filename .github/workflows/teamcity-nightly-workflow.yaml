@@ -15,4 +15,4 @@ jobs:
     # uses the same teamcity nightly workflow used in terraform-provider-google
     # as well as the default value for DAYS_THRESHOLD
     tpg-teamcity-nightly-workflow:
-        uses: hashicorp/terraform-provider-google/.github/workflows/teamcity-nightly-workflow.yaml@c5e3011e73616de2c67c35080c95150892f4bd0e
+        uses: hashicorp/terraform-provider-google/.github/workflows/teamcity-nightly-workflow.yaml@main
